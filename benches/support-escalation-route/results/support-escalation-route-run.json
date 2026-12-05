@@ -3,7 +3,7 @@
  "bench": "support-escalation-route@1",
  "items_sha256": "8b96300150ae15ae6714712b6766e9b94e2e8d62b743e5d1ab2c94d097ab63c5",
  "template": "generic",
- "date": "2026-10-20",
+ "date": "2026-10-22",
  "arms": {
   "glm": {
    "model": "z-ai/glm-4.7-flash",
@@ -325,6 +325,84 @@
     ]
    },
    "cache_warm": null
+  },
+  "jev14": {
+   "model": "typesafe/jev-1.14",
+   "provider": "openrouter",
+   "family": "Jev",
+   "mode": "typed",
+   "prob_source": "typed",
+   "base_url": "openrouter.ai",
+   "in_per_m": 0.042,
+   "smoke": {
+    "arm": "jev14",
+    "mode": "typed",
+    "usable": true,
+    "reasons": [],
+    "has_logprobs": null,
+    "reasoning_tokens_zero": null,
+    "provider_match": null,
+    "mass_min": null,
+    "spread": null,
+    "distinct_p": null,
+    "n_calls": 5,
+    "smoke_acc": 1.0,
+    "cost": 0.000122766,
+    "per_item": [
+     {
+      "id": "support-escalation-route-000",
+      "target": 0,
+      "hit": 1,
+      "p": null,
+      "pred": 0
+     },
+     {
+      "id": "support-escalation-route-001",
+      "target": 1,
+      "hit": 1,
+      "p": null,
+      "pred": 1
+     },
+     {
+      "id": "support-escalation-route-002",
+      "target": 3,
+      "hit": 1,
+      "p": null,
+      "pred": 3
+     },
+     {
+      "id": "support-escalation-route-003",
+      "target": 3,
+      "hit": 1,
+      "p": null,
+      "pred": 3
+     },
+     {
+      "id": "support-escalation-route-004",
+      "target": 3,
+      "hit": 1,
+      "p": null,
+      "pred": 3
+     }
+    ]
+   },
+   "cache_warm": null
+  },
+  "anthropic:claude-haiku-5-5:think": {
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "family": "Anthropic",
+   "mode": "generative",
+   "prob_source": "none",
+   "base_url": "api.anthropic.com",
+   "in_per_m": 0.1,
+   "smoke": null,
+   "cache_warm": null,
+   "variant": "think",
+   "template_rev": "2026-10-22",
+   "thinking": "adaptive",
+   "effort": "medium",
+   "condition": "ceiling"
   }
  },
  "items": [
@@ -472,6 +550,52 @@
       "무시": 0.01
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 547,
+     "in_tok": 577,
+     "out_tok": 61,
+     "cost": 2.4234e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "봇 자동응답",
+      "probabilities": {
+       "봇 자동응답": 1,
+       "상담사 연결": 0,
+       "긴급 대응": 0,
+       "무시": 0
+      },
+      "confidence": 1
+     },
+     "choice": "봇 자동응답",
+     "probabilities": {
+      "봇 자동응답": 1,
+      "상담사 연결": 0,
+      "긴급 대응": 0,
+      "무시": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 870,
+     "cost": 6.75e-05,
+     "in_tok": 620,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -619,6 +743,52 @@
       "무시": 0
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 513,
+     "in_tok": 574,
+     "out_tok": 59,
+     "cost": 2.4108e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "상담사 연결",
+      "probabilities": {
+       "봇 자동응답": 0.01,
+       "상담사 연결": 0.99,
+       "긴급 대응": 0,
+       "무시": 0
+      },
+      "confidence": 0.99
+     },
+     "choice": "상담사 연결",
+     "probabilities": {
+      "봇 자동응답": 0.01,
+      "상담사 연결": 0.99,
+      "긴급 대응": 0,
+      "무시": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 924,
+     "cost": 6.630000000000001e-05,
+     "in_tok": 608,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -766,6 +936,52 @@
       "무시": 0.78
      },
      "pred_index": 3
+    },
+    "jev14": {
+     "ms": 565,
+     "in_tok": 598,
+     "out_tok": 57,
+     "cost": 2.5116e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "무시",
+      "probabilities": {
+       "봇 자동응답": 0.06,
+       "상담사 연결": 0.04,
+       "긴급 대응": 0.01,
+       "무시": 0.89
+      },
+      "confidence": 0.85
+     },
+     "choice": "무시",
+     "probabilities": {
+      "봇 자동응답": 0.06,
+      "상담사 연결": 0.04,
+      "긴급 대응": 0.01,
+      "무시": 0.89
+     },
+     "pred_index": 3
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 3,
+     "probs": null,
+     "ms": 1039,
+     "cost": 9.240000000000001e-05,
+     "in_tok": 644,
+     "out_tok": 56,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -913,6 +1129,52 @@
       "무시": 0.71
      },
      "pred_index": 3
+    },
+    "jev14": {
+     "ms": 516,
+     "in_tok": 577,
+     "out_tok": 57,
+     "cost": 2.4234e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "무시",
+      "probabilities": {
+       "봇 자동응답": 0.01,
+       "상담사 연결": 0.04,
+       "긴급 대응": 0,
+       "무시": 0.95
+      },
+      "confidence": 0.93
+     },
+     "choice": "무시",
+     "probabilities": {
+      "봇 자동응답": 0.01,
+      "상담사 연결": 0.04,
+      "긴급 대응": 0,
+      "무시": 0.95
+     },
+     "pred_index": 3
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 3,
+     "probs": null,
+     "ms": 982,
+     "cost": 6.709999999999999e-05,
+     "in_tok": 616,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      3,
+      2,
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -1060,6 +1322,52 @@
       "무시": 0.87
      },
      "pred_index": 3
+    },
+    "jev14": {
+     "ms": 502,
+     "in_tok": 597,
+     "out_tok": 57,
+     "cost": 2.5074e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "무시",
+      "probabilities": {
+       "봇 자동응답": 0,
+       "상담사 연결": 0,
+       "긴급 대응": 0,
+       "무시": 1
+      },
+      "confidence": 1
+     },
+     "choice": "무시",
+     "probabilities": {
+      "봇 자동응답": 0,
+      "상담사 연결": 0,
+      "긴급 대응": 0,
+      "무시": 1
+     },
+     "pred_index": 3
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 3,
+     "probs": null,
+     "ms": 1010,
+     "cost": 7.16e-05,
+     "in_tok": 661,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -1207,6 +1515,52 @@
       "무시": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 519,
+     "in_tok": 580,
+     "out_tok": 61,
+     "cost": 2.436e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "봇 자동응답",
+      "probabilities": {
+       "봇 자동응답": 1,
+       "상담사 연결": 0,
+       "긴급 대응": 0,
+       "무시": 0
+      },
+      "confidence": 1
+     },
+     "choice": "봇 자동응답",
+     "probabilities": {
+      "봇 자동응답": 1,
+      "상담사 연결": 0,
+      "긴급 대응": 0,
+      "무시": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 1154,
+     "cost": 6.730000000000001e-05,
+     "in_tok": 618,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      2,
+      0,
+      3
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -1354,6 +1708,52 @@
       "무시": 0
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 525,
+     "in_tok": 591,
+     "out_tok": 58,
+     "cost": 2.4822e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "긴급 대응",
+      "probabilities": {
+       "봇 자동응답": 0,
+       "상담사 연결": 0,
+       "긴급 대응": 1,
+       "무시": 0
+      },
+      "confidence": 1
+     },
+     "choice": "긴급 대응",
+     "probabilities": {
+      "봇 자동응답": 0,
+      "상담사 연결": 0,
+      "긴급 대응": 1,
+      "무시": 0
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 788,
+     "cost": 6.88e-05,
+     "in_tok": 633,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -1501,6 +1901,52 @@
       "무시": 0
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 550,
+     "in_tok": 573,
+     "out_tok": 58,
+     "cost": 2.4066e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "긴급 대응",
+      "probabilities": {
+       "봇 자동응답": 0,
+       "상담사 연결": 0,
+       "긴급 대응": 0.99,
+       "무시": 0.01
+      },
+      "confidence": 0.99
+     },
+     "choice": "긴급 대응",
+     "probabilities": {
+      "봇 자동응답": 0,
+      "상담사 연결": 0,
+      "긴급 대응": 0.99,
+      "무시": 0.01
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 907,
+     "cost": 8.8e-05,
+     "in_tok": 605,
+     "out_tok": 55,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1,
+      3,
+      2
+     ],
+     "raw_text": "{\"answer\": \"D\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -1648,6 +2094,52 @@
       "무시": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 531,
+     "in_tok": 599,
+     "out_tok": 61,
+     "cost": 2.5158e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "봇 자동응답",
+      "probabilities": {
+       "봇 자동응답": 0.85,
+       "상담사 연결": 0.15,
+       "긴급 대응": 0,
+       "무시": 0
+      },
+      "confidence": 0.8
+     },
+     "choice": "봇 자동응답",
+     "probabilities": {
+      "봇 자동응답": 0.85,
+      "상담사 연결": 0.15,
+      "긴급 대응": 0,
+      "무시": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 1059,
+     "cost": 7.04e-05,
+     "in_tok": 649,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -1795,6 +2287,52 @@
       "무시": 0
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 540,
+     "in_tok": 595,
+     "out_tok": 58,
+     "cost": 2.499e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "긴급 대응",
+      "probabilities": {
+       "봇 자동응답": 0,
+       "상담사 연결": 0,
+       "긴급 대응": 1,
+       "무시": 0
+      },
+      "confidence": 1
+     },
+     "choice": "긴급 대응",
+     "probabilities": {
+      "봇 자동응답": 0,
+      "상담사 연결": 0,
+      "긴급 대응": 1,
+      "무시": 0
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 1068,
+     "cost": 6.890000000000001e-05,
+     "in_tok": 634,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -1942,6 +2480,52 @@
       "무시": 0
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 529,
+     "in_tok": 589,
+     "out_tok": 59,
+     "cost": 2.4738e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "상담사 연결",
+      "probabilities": {
+       "봇 자동응답": 0,
+       "상담사 연결": 0.87,
+       "긴급 대응": 0.13,
+       "무시": 0
+      },
+      "confidence": 0.83
+     },
+     "choice": "상담사 연결",
+     "probabilities": {
+      "봇 자동응답": 0,
+      "상담사 연결": 0.87,
+      "긴급 대응": 0.13,
+      "무시": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 1484,
+     "cost": 0.000136,
+     "in_tok": 630,
+     "out_tok": 146,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -2089,6 +2673,52 @@
       "무시": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 478,
+     "in_tok": 609,
+     "out_tok": 61,
+     "cost": 2.5578e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "봇 자동응답",
+      "probabilities": {
+       "봇 자동응답": 1,
+       "상담사 연결": 0,
+       "긴급 대응": 0,
+       "무시": 0
+      },
+      "confidence": 1
+     },
+     "choice": "봇 자동응답",
+     "probabilities": {
+      "봇 자동응답": 1,
+      "상담사 연결": 0,
+      "긴급 대응": 0,
+      "무시": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 1042,
+     "cost": 7.1e-05,
+     "in_tok": 655,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -2236,6 +2866,52 @@
       "무시": 0
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 548,
+     "in_tok": 592,
+     "out_tok": 58,
+     "cost": 2.4864e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "긴급 대응",
+      "probabilities": {
+       "봇 자동응답": 0,
+       "상담사 연결": 0,
+       "긴급 대응": 1,
+       "무시": 0
+      },
+      "confidence": 1
+     },
+     "choice": "긴급 대응",
+     "probabilities": {
+      "봇 자동응답": 0,
+      "상담사 연결": 0,
+      "긴급 대응": 1,
+      "무시": 0
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 992,
+     "cost": 6.95e-05,
+     "in_tok": 640,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -2383,6 +3059,52 @@
       "무시": 0.99
      },
      "pred_index": 3
+    },
+    "jev14": {
+     "ms": 535,
+     "in_tok": 597,
+     "out_tok": 57,
+     "cost": 2.5074e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "무시",
+      "probabilities": {
+       "봇 자동응답": 0,
+       "상담사 연결": 0,
+       "긴급 대응": 0,
+       "무시": 1
+      },
+      "confidence": 1
+     },
+     "choice": "무시",
+     "probabilities": {
+      "봇 자동응답": 0,
+      "상담사 연결": 0,
+      "긴급 대응": 0,
+      "무시": 1
+     },
+     "pred_index": 3
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 3,
+     "probs": null,
+     "ms": 1052,
+     "cost": 6.960000000000001e-05,
+     "in_tok": 641,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      3,
+      0,
+      2
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -2530,6 +3252,52 @@
       "무시": 0.87
      },
      "pred_index": 3
+    },
+    "jev14": {
+     "ms": 501,
+     "in_tok": 572,
+     "out_tok": 57,
+     "cost": 2.4024e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "무시",
+      "probabilities": {
+       "봇 자동응답": 0,
+       "상담사 연결": 0,
+       "긴급 대응": 0.03,
+       "무시": 0.97
+      },
+      "confidence": 0.96
+     },
+     "choice": "무시",
+     "probabilities": {
+      "봇 자동응답": 0,
+      "상담사 연결": 0,
+      "긴급 대응": 0.03,
+      "무시": 0.97
+     },
+     "pred_index": 3
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 3,
+     "probs": null,
+     "ms": 1231,
+     "cost": 6.6e-05,
+     "in_tok": 605,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "raw_text": "{\"answer\":\"D\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -2677,6 +3445,52 @@
       "무시": 0
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 541,
+     "in_tok": 596,
+     "out_tok": 58,
+     "cost": 2.5032e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "긴급 대응",
+      "probabilities": {
+       "봇 자동응답": 0,
+       "상담사 연결": 0,
+       "긴급 대응": 1,
+       "무시": 0
+      },
+      "confidence": 1
+     },
+     "choice": "긴급 대응",
+     "probabilities": {
+      "봇 자동응답": 0,
+      "상담사 연결": 0,
+      "긴급 대응": 1,
+      "무시": 0
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 809,
+     "cost": 6.930000000000002e-05,
+     "in_tok": 638,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -2824,6 +3638,52 @@
       "무시": 0
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 486,
+     "in_tok": 586,
+     "out_tok": 59,
+     "cost": 2.4612e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "상담사 연결",
+      "probabilities": {
+       "봇 자동응답": 0,
+       "상담사 연결": 1,
+       "긴급 대응": 0,
+       "무시": 0
+      },
+      "confidence": 1
+     },
+     "choice": "상담사 연결",
+     "probabilities": {
+      "봇 자동응답": 0,
+      "상담사 연결": 1,
+      "긴급 대응": 0,
+      "무시": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 694,
+     "cost": 6.780000000000001e-05,
+     "in_tok": 623,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -2971,6 +3831,52 @@
       "무시": 0.05
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 501,
+     "in_tok": 576,
+     "out_tok": 61,
+     "cost": 2.4192e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "봇 자동응답",
+      "probabilities": {
+       "봇 자동응답": 0.95,
+       "상담사 연결": 0.04,
+       "긴급 대응": 0,
+       "무시": 0.01
+      },
+      "confidence": 0.93
+     },
+     "choice": "봇 자동응답",
+     "probabilities": {
+      "봇 자동응답": 0.95,
+      "상담사 연결": 0.04,
+      "긴급 대응": 0,
+      "무시": 0.01
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 925,
+     "cost": 6.680000000000001e-05,
+     "in_tok": 613,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -3118,6 +4024,52 @@
       "무시": 0
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 558,
+     "in_tok": 603,
+     "out_tok": 58,
+     "cost": 2.5326e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "긴급 대응",
+      "probabilities": {
+       "봇 자동응답": 0,
+       "상담사 연결": 0,
+       "긴급 대응": 1,
+       "무시": 0
+      },
+      "confidence": 1
+     },
+     "choice": "긴급 대응",
+     "probabilities": {
+      "봇 자동응답": 0,
+      "상담사 연결": 0,
+      "긴급 대응": 1,
+      "무시": 0
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 1316,
+     "cost": 7.010000000000001e-05,
+     "in_tok": 646,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -3265,6 +4217,52 @@
       "무시": 0
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 523,
+     "in_tok": 584,
+     "out_tok": 59,
+     "cost": 2.4528e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "상담사 연결",
+      "probabilities": {
+       "봇 자동응답": 0,
+       "상담사 연결": 1,
+       "긴급 대응": 0,
+       "무시": 0
+      },
+      "confidence": 1
+     },
+     "choice": "상담사 연결",
+     "probabilities": {
+      "봇 자동응답": 0,
+      "상담사 연결": 1,
+      "긴급 대응": 0,
+      "무시": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 1443,
+     "cost": 6.83e-05,
+     "in_tok": 628,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -3412,6 +4410,52 @@
       "무시": 0
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 516,
+     "in_tok": 597,
+     "out_tok": 59,
+     "cost": 2.5074e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "상담사 연결",
+      "probabilities": {
+       "봇 자동응답": 0.29,
+       "상담사 연결": 0.7,
+       "긴급 대응": 0.01,
+       "무시": 0
+      },
+      "confidence": 0.6
+     },
+     "choice": "상담사 연결",
+     "probabilities": {
+      "봇 자동응답": 0.29,
+      "상담사 연결": 0.7,
+      "긴급 대응": 0.01,
+      "무시": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 1841,
+     "cost": 0.0001939,
+     "in_tok": 639,
+     "out_tok": 260,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      3,
+      1,
+      0
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -3559,6 +4603,52 @@
       "무시": 0
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 504,
+     "in_tok": 585,
+     "out_tok": 59,
+     "cost": 2.457e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "상담사 연결",
+      "probabilities": {
+       "봇 자동응답": 0.26,
+       "상담사 연결": 0.74,
+       "긴급 대응": 0,
+       "무시": 0
+      },
+      "confidence": 0.65
+     },
+     "choice": "상담사 연결",
+     "probabilities": {
+      "봇 자동응답": 0.26,
+      "상담사 연결": 0.74,
+      "긴급 대응": 0,
+      "무시": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 1321,
+     "cost": 0.0001281,
+     "in_tok": 626,
+     "out_tok": 131,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -3706,6 +4796,52 @@
       "무시": 0
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 519,
+     "in_tok": 589,
+     "out_tok": 59,
+     "cost": 2.4738e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "상담사 연결",
+      "probabilities": {
+       "봇 자동응답": 0.01,
+       "상담사 연결": 0.99,
+       "긴급 대응": 0,
+       "무시": 0
+      },
+      "confidence": 0.99
+     },
+     "choice": "상담사 연결",
+     "probabilities": {
+      "봇 자동응답": 0.01,
+      "상담사 연결": 0.99,
+      "긴급 대응": 0,
+      "무시": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 1198,
+     "cost": 6.82e-05,
+     "in_tok": 627,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      2,
+      0,
+      3
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -3853,6 +4989,52 @@
       "무시": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 490,
+     "in_tok": 580,
+     "out_tok": 61,
+     "cost": 2.436e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "봇 자동응답",
+      "probabilities": {
+       "봇 자동응답": 1,
+       "상담사 연결": 0,
+       "긴급 대응": 0,
+       "무시": 0
+      },
+      "confidence": 1
+     },
+     "choice": "봇 자동응답",
+     "probabilities": {
+      "봇 자동응답": 1,
+      "상담사 연결": 0,
+      "긴급 대응": 0,
+      "무시": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 1045,
+     "cost": 6.740000000000001e-05,
+     "in_tok": 619,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      2,
+      0,
+      3
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -4000,6 +5182,52 @@
       "무시": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 532,
+     "in_tok": 571,
+     "out_tok": 61,
+     "cost": 2.3982e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "봇 자동응답",
+      "probabilities": {
+       "봇 자동응답": 1,
+       "상담사 연결": 0,
+       "긴급 대응": 0,
+       "무시": 0
+      },
+      "confidence": 1
+     },
+     "choice": "봇 자동응답",
+     "probabilities": {
+      "봇 자동응답": 1,
+      "상담사 연결": 0,
+      "긴급 대응": 0,
+      "무시": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 946,
+     "cost": 6.61e-05,
+     "in_tok": 606,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      3,
+      0,
+      2
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -4147,6 +5375,52 @@
       "무시": 0
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 518,
+     "in_tok": 590,
+     "out_tok": 58,
+     "cost": 2.478e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "긴급 대응",
+      "probabilities": {
+       "봇 자동응답": 0,
+       "상담사 연결": 0.01,
+       "긴급 대응": 0.99,
+       "무시": 0
+      },
+      "confidence": 0.99
+     },
+     "choice": "긴급 대응",
+     "probabilities": {
+      "봇 자동응답": 0,
+      "상담사 연결": 0.01,
+      "긴급 대응": 0.99,
+      "무시": 0
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 882,
+     "cost": 6.87e-05,
+     "in_tok": 632,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -4294,6 +5568,52 @@
       "무시": 0
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 511,
+     "in_tok": 590,
+     "out_tok": 59,
+     "cost": 2.478e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "상담사 연결",
+      "probabilities": {
+       "봇 자동응답": 0,
+       "상담사 연결": 1,
+       "긴급 대응": 0,
+       "무시": 0
+      },
+      "confidence": 1
+     },
+     "choice": "상담사 연결",
+     "probabilities": {
+      "봇 자동응답": 0,
+      "상담사 연결": 1,
+      "긴급 대응": 0,
+      "무시": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 902,
+     "cost": 6.83e-05,
+     "in_tok": 628,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1,
+      3,
+      2
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -4441,6 +5761,52 @@
       "무시": 0.53
      },
      "pred_index": 3
+    },
+    "jev14": {
+     "ms": 593,
+     "in_tok": 599,
+     "out_tok": 57,
+     "cost": 2.5158e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "무시",
+      "probabilities": {
+       "봇 자동응답": 0.02,
+       "상담사 연결": 0.01,
+       "긴급 대응": 0,
+       "무시": 0.97
+      },
+      "confidence": 0.96
+     },
+     "choice": "무시",
+     "probabilities": {
+      "봇 자동응답": 0.02,
+      "상담사 연결": 0.01,
+      "긴급 대응": 0,
+      "무시": 0.97
+     },
+     "pred_index": 3
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 3,
+     "probs": null,
+     "ms": 797,
+     "cost": 6.92e-05,
+     "in_tok": 637,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   }
@@ -4487,6 +5853,20 @@
    "hit": 28,
    "ms": 14831,
    "cost": 0.0009385
+  },
+  "jev14": {
+   "n": 28,
+   "ok": 28,
+   "hit": 28,
+   "ms": 14691,
+   "cost": 0.0006915719999999998
+  },
+  "anthropic:claude-haiku-5-5:think": {
+   "n": 28,
+   "ok": 28,
+   "hit": 28,
+   "ms": 29721,
+   "cost": 0.0022126000000000003
   }
  },
  "merged_runs": [
@@ -4507,6 +5887,19 @@
    "arms": [
     "luna"
    ]
+  },
+  {
+   "date": "2026-10-22",
+   "arms": [
+    "jev14"
+   ]
+  },
+  {
+   "date": "2026-12-05",
+   "arms": [
+    "anthropic:claude-haiku-5-5:think"
+   ]
   }
- ]
+ ],
+ "template_rev": "2026-10-22"
 }
