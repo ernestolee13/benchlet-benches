@@ -312,7 +312,7 @@ keywords:
 - router
 owner: ernestolee13
 n: 100
-published_at: '2026-10-20'
+published_at: '2026-12-05'
 type: multiclass
 classes:
 - accept_reservations
@@ -398,7 +398,7 @@ label_source_mix:
   judged: 0
   outcome: 0
 experiment:
-  date: '2026-10-20'
+  date: '2026-10-22'
   template: generic
   runner: benchlet
   arms:
@@ -876,6 +876,73 @@ experiment:
           p: null
           pred: 110
       cache_warm: null
+    jev14:
+      model: typesafe/jev-1.14
+      provider: openrouter
+      family: Jev
+      mode: typed
+      prob_source: typed
+      base_url: openrouter.ai
+      in_per_m: 0.042
+      smoke:
+        arm: jev14
+        mode: typed
+        usable: true
+        reasons:
+        - 뻔한 5건 중 1건 틀림 (clinc150-router-mini-0002). 다른 팔도 틀리면 질문 결함, 이 팔만 틀리면 팔 약점
+        has_logprobs: null
+        reasoning_tokens_zero: null
+        provider_match: null
+        mass_min: null
+        spread: null
+        distinct_p: null
+        n_calls: 5
+        smoke_acc: 0.8
+        cost: 0.000539364
+        per_item:
+        - id: clinc150-router-mini-0000
+          target: 116
+          hit: 1
+          p: null
+          pred: 116
+        - id: clinc150-router-mini-0001
+          target: 81
+          hit: 1
+          p: null
+          pred: 81
+        - id: clinc150-router-mini-0002
+          target: 103
+          hit: 0
+          p: null
+          pred: 67
+        - id: clinc150-router-mini-0003
+          target: 70
+          hit: 1
+          p: null
+          pred: 70
+        - id: clinc150-router-mini-0004
+          target: 110
+          hit: 1
+          p: null
+          pred: 110
+      cache_warm: null
+    anthropic:claude-haiku-5-5:think:
+      model: claude-haiku-5-5
+      provider: anthropic
+      family: Anthropic
+      mode: label
+      prob_source: none
+      base_url: api.anthropic.com
+      in_per_m: 0.1
+      smoke: null
+      cache_warm:
+        cost: 0.00030735
+        err: null
+      variant: think
+      template_rev: '2026-10-22'
+      thinking: adaptive
+      effort: medium
+      condition: ceiling
   protocol:
     decision_rule: 이진 0.5, 다지 argmax. 임계·온도 보정 없음
     logprob_call:
@@ -1005,3 +1072,27 @@ result_summary:
     prob_source: typed
     model: openai/gpt-6-luna-decisions
     source_badge: author-run
+  jev14:
+    acc: 0.93
+    ci95:
+    - 0.8625032899347025
+    - 0.9656811756359358
+    auroc: null
+    brier: null
+    n: 100
+    prob_source: typed
+    model: typesafe/jev-1.14
+    source_badge: author-run
+  anthropic:claude-haiku-5-5:think:
+    acc: 0.89
+    ci95:
+    - 0.8136853697209697
+    - 0.9374586804477488
+    auroc: null
+    brier: null
+    n: 100
+    prob_source: none
+    model: claude-haiku-5-5
+    source_badge: author-run
+    condition: ceiling
+    variant: think
