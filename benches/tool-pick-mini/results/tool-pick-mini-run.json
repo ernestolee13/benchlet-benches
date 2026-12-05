@@ -3,7 +3,7 @@
  "bench": "tool-pick-mini@2",
  "items_sha256": "535c44895a325e139c89a5b85d3b2c9cdbfda4a042554a1bb798c25ea60a0462",
  "template": "generic",
- "date": "2026-10-20",
+ "date": "2026-10-22",
  "arms": {
   "glm": {
    "model": "z-ai/glm-4.7-flash",
@@ -325,6 +325,84 @@
     ]
    },
    "cache_warm": null
+  },
+  "jev14": {
+   "model": "typesafe/jev-1.14",
+   "provider": "openrouter",
+   "family": "Jev",
+   "mode": "typed",
+   "prob_source": "typed",
+   "base_url": "openrouter.ai",
+   "in_per_m": 0.042,
+   "smoke": {
+    "arm": "jev14",
+    "mode": "typed",
+    "usable": true,
+    "reasons": [],
+    "has_logprobs": null,
+    "reasoning_tokens_zero": null,
+    "provider_match": null,
+    "mass_min": null,
+    "spread": null,
+    "distinct_p": null,
+    "n_calls": 5,
+    "smoke_acc": 1.0,
+    "cost": 0.000112266,
+    "per_item": [
+     {
+      "id": "tool-pick-mini-000",
+      "target": 1,
+      "hit": 1,
+      "p": null,
+      "pred": 1
+     },
+     {
+      "id": "tool-pick-mini-001",
+      "target": 2,
+      "hit": 1,
+      "p": null,
+      "pred": 2
+     },
+     {
+      "id": "tool-pick-mini-002",
+      "target": 2,
+      "hit": 1,
+      "p": null,
+      "pred": 2
+     },
+     {
+      "id": "tool-pick-mini-003",
+      "target": 0,
+      "hit": 1,
+      "p": null,
+      "pred": 0
+     },
+     {
+      "id": "tool-pick-mini-004",
+      "target": 0,
+      "hit": 1,
+      "p": null,
+      "pred": 0
+     }
+    ]
+   },
+   "cache_warm": null
+  },
+  "anthropic:claude-haiku-5-5:think": {
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "family": "Anthropic",
+   "mode": "generative",
+   "prob_source": "none",
+   "base_url": "api.anthropic.com",
+   "in_per_m": 0.1,
+   "smoke": null,
+   "cache_warm": null,
+   "variant": "think",
+   "template_rev": "2026-10-22",
+   "thinking": "adaptive",
+   "effort": "medium",
+   "condition": "ceiling"
   }
  },
  "items": [
@@ -450,6 +528,46 @@
       "Events_3_FindEvents": 1
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 579,
+     "in_tok": 477,
+     "out_tok": 51,
+     "cost": 2.0034e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Events_3_FindEvents",
+      "probabilities": {
+       "Events_3_BuyEventTickets": 0,
+       "Events_3_FindEvents": 1
+      },
+      "confidence": 1
+     },
+     "choice": "Events_3_FindEvents",
+     "probabilities": {
+      "Events_3_BuyEventTickets": 0,
+      "Events_3_FindEvents": 1
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 696,
+     "cost": 5.2900000000000005e-05,
+     "in_tok": 474,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -586,6 +704,49 @@
       "CalcProduct": 1
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 440,
+     "in_tok": 457,
+     "out_tok": 45,
+     "cost": 1.9194e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "CalcProduct",
+      "probabilities": {
+       "getCurrentTime": 0,
+       "sum": 0,
+       "CalcProduct": 1
+      },
+      "confidence": 1
+     },
+     "choice": "CalcProduct",
+     "probabilities": {
+      "getCurrentTime": 0,
+      "sum": 0,
+      "CalcProduct": 1
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 970,
+     "cost": 4.9800000000000004e-05,
+     "in_tok": 443,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      0,
+      2
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -744,6 +905,55 @@
       "Movies_1_BuyMovieTickets": 0
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 451,
+     "in_tok": 755,
+     "out_tok": 99,
+     "cost": 3.171e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Movies_1_FindMovies",
+      "probabilities": {
+       "Restaurants_2_FindRestaurants": 0,
+       "Restaurants_2_ReserveRestaurant": 0,
+       "Movies_1_FindMovies": 1,
+       "Movies_1_GetTimesForMovie": 0,
+       "Movies_1_BuyMovieTickets": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Movies_1_FindMovies",
+     "probabilities": {
+      "Restaurants_2_FindRestaurants": 0,
+      "Restaurants_2_ReserveRestaurant": 0,
+      "Movies_1_FindMovies": 1,
+      "Movies_1_GetTimesForMovie": 0,
+      "Movies_1_BuyMovieTickets": 0
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 800,
+     "cost": 8.810000000000001e-05,
+     "in_tok": 826,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      4,
+      3,
+      0,
+      2
+     ],
+     "raw_text": "{\"answer\":\"E\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -869,6 +1079,46 @@
       "Hotels_4_ReserveHotel": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 478,
+     "in_tok": 486,
+     "out_tok": 55,
+     "cost": 2.0412e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Hotels_4_SearchHotel",
+      "probabilities": {
+       "Hotels_4_SearchHotel": 1,
+       "Hotels_4_ReserveHotel": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Hotels_4_SearchHotel",
+     "probabilities": {
+      "Hotels_4_SearchHotel": 1,
+      "Hotels_4_ReserveHotel": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 782,
+     "cost": 5.66e-05,
+     "in_tok": 511,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -1005,6 +1255,49 @@
       "calculate_probability": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 446,
+     "in_tok": 498,
+     "out_tok": 59,
+     "cost": 2.0916e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "social_media_analytics.most_followed",
+      "probabilities": {
+       "social_media_analytics.most_followed": 1,
+       "concert_info.get": 0,
+       "calculate_probability": 0
+      },
+      "confidence": 1
+     },
+     "choice": "social_media_analytics.most_followed",
+     "probabilities": {
+      "social_media_analytics.most_followed": 1,
+      "concert_info.get": 0,
+      "calculate_probability": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 865,
+     "cost": 5.6800000000000005e-05,
+     "in_tok": 513,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      0,
+      2
+     ],
+     "raw_text": "{\"answer\": \"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -1141,6 +1434,49 @@
       "EventSettingsApi.restore_mobile_app_alert_config": 1
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 456,
+     "in_tok": 574,
+     "out_tok": 65,
+     "cost": 2.4108e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "EventSettingsApi.restore_mobile_app_alert_config",
+      "probabilities": {
+       "find_mobile_app_alert_config_versions": 0,
+       "find_mobile_app_alert_config": 0,
+       "EventSettingsApi.restore_mobile_app_alert_config": 1
+      },
+      "confidence": 1
+     },
+     "choice": "EventSettingsApi.restore_mobile_app_alert_config",
+     "probabilities": {
+      "find_mobile_app_alert_config_versions": 0,
+      "find_mobile_app_alert_config": 0,
+      "EventSettingsApi.restore_mobile_app_alert_config": 1
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 1001,
+     "cost": 6.99e-05,
+     "in_tok": 644,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1,
+      2
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -1299,6 +1635,55 @@
       "Movies_1_FindMovies": 1
      },
      "pred_index": 4
+    },
+    "jev14": {
+     "ms": 525,
+     "in_tok": 700,
+     "out_tok": 93,
+     "cost": 2.94e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Movies_1_FindMovies",
+      "probabilities": {
+       "Movies_1_GetTimesForMovie": 0,
+       "Movies_1_BuyMovieTickets": 0,
+       "Music_3_LookupMusic": 0,
+       "Music_3_PlayMedia": 0,
+       "Movies_1_FindMovies": 1
+      },
+      "confidence": 1
+     },
+     "choice": "Movies_1_FindMovies",
+     "probabilities": {
+      "Movies_1_GetTimesForMovie": 0,
+      "Movies_1_BuyMovieTickets": 0,
+      "Music_3_LookupMusic": 0,
+      "Music_3_PlayMedia": 0,
+      "Movies_1_FindMovies": 1
+     },
+     "pred_index": 4
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 4,
+     "probs": null,
+     "ms": 787,
+     "cost": 7.95e-05,
+     "in_tok": 740,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      4,
+      1,
+      2,
+      3,
+      0
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -1424,6 +1809,46 @@
       "solarFarm.potential": 1
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 529,
+     "in_tok": 512,
+     "out_tok": 48,
+     "cost": 2.1504e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "solarFarm.potential",
+      "probabilities": {
+       "windFarm.potential": 0,
+       "solarFarm.potential": 1
+      },
+      "confidence": 1
+     },
+     "choice": "solarFarm.potential",
+     "probabilities": {
+      "windFarm.potential": 0,
+      "solarFarm.potential": 1
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 911,
+     "cost": 5.5100000000000004e-05,
+     "in_tok": 496,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\": \"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -1615,6 +2040,64 @@
       "Events_3_BuyEventTickets": 0
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 506,
+     "in_tok": 1003,
+     "out_tok": 145,
+     "cost": 4.2126e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Events_3_FindEvents",
+      "probabilities": {
+       "Buses_3_BuyBusTicket": 0,
+       "Events_3_FindEvents": 1,
+       "Buses_3_FindBus": 0,
+       "Flights_4_SearchRoundtripFlights": 0,
+       "Hotels_4_SearchHotel": 0,
+       "Hotels_4_ReserveHotel": 0,
+       "Flights_4_SearchOnewayFlight": 0,
+       "Events_3_BuyEventTickets": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Events_3_FindEvents",
+     "probabilities": {
+      "Buses_3_BuyBusTicket": 0,
+      "Events_3_FindEvents": 1,
+      "Buses_3_FindBus": 0,
+      "Flights_4_SearchRoundtripFlights": 0,
+      "Hotels_4_SearchHotel": 0,
+      "Hotels_4_ReserveHotel": 0,
+      "Flights_4_SearchOnewayFlight": 0,
+      "Events_3_BuyEventTickets": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 793,
+     "cost": 0.00011860000000000001,
+     "in_tok": 1131,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      5,
+      0,
+      1,
+      2,
+      7,
+      3,
+      6,
+      4
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -1773,6 +2256,55 @@
       "VulnerabilityApi.get_vulnerabilities_by_project": 0
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 498,
+     "in_tok": 722,
+     "out_tok": 107,
+     "cost": 3.0324e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "analysis_api.AnalysisApi.retrieve_analysis",
+      "probabilities": {
+       "VulnerabilityApi.get_vulnerabilities_by_component": 0,
+       "analysis_api.AnalysisApi.retrieve_analysis": 1,
+       "violationanalysis_api.retrieve_analysis": 0,
+       "finding_api.FindingApi.analyze_project": 0,
+       "VulnerabilityApi.get_vulnerabilities_by_project": 0
+      },
+      "confidence": 1
+     },
+     "choice": "analysis_api.AnalysisApi.retrieve_analysis",
+     "probabilities": {
+      "VulnerabilityApi.get_vulnerabilities_by_component": 0,
+      "analysis_api.AnalysisApi.retrieve_analysis": 1,
+      "violationanalysis_api.retrieve_analysis": 0,
+      "finding_api.FindingApi.analyze_project": 0,
+      "VulnerabilityApi.get_vulnerabilities_by_project": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 886,
+     "cost": 8.980000000000001e-05,
+     "in_tok": 843,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      2,
+      3,
+      4,
+      0
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -1909,6 +2441,49 @@
       "Restaurants_2_FindRestaurants": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 487,
+     "in_tok": 594,
+     "out_tok": 69,
+     "cost": 2.4948e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Movies_3_FindMovies",
+      "probabilities": {
+       "Movies_3_FindMovies": 1,
+       "Restaurants_2_ReserveRestaurant": 0,
+       "Restaurants_2_FindRestaurants": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Movies_3_FindMovies",
+     "probabilities": {
+      "Movies_3_FindMovies": 1,
+      "Restaurants_2_ReserveRestaurant": 0,
+      "Restaurants_2_FindRestaurants": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 1050,
+     "cost": 6.890000000000001e-05,
+     "in_tok": 634,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      1,
+      0
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -2067,6 +2642,55 @@
       "HNA_WQA.search": 1
      },
      "pred_index": 4
+    },
+    "jev14": {
+     "ms": 503,
+     "in_tok": 694,
+     "out_tok": 80,
+     "cost": 2.9148e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "HNA_WQA.search",
+      "probabilities": {
+       "OpenWeatherMap.get_current_weather": 0,
+       "HNA_NEWS.search": 0.02,
+       "cookbook.search_recipe": 0,
+       "ControlAppliance.execute": 0,
+       "HNA_WQA.search": 0.98
+      },
+      "confidence": 0.97
+     },
+     "choice": "HNA_WQA.search",
+     "probabilities": {
+      "OpenWeatherMap.get_current_weather": 0,
+      "HNA_NEWS.search": 0.02,
+      "cookbook.search_recipe": 0,
+      "ControlAppliance.execute": 0,
+      "HNA_WQA.search": 0.98
+     },
+     "pred_index": 4
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 4,
+     "probs": null,
+     "ms": 979,
+     "cost": 8.35e-05,
+     "in_tok": 780,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      2,
+      4,
+      0,
+      3
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -2203,6 +2827,49 @@
       "Music_3_PlayMedia": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 532,
+     "in_tok": 578,
+     "out_tok": 69,
+     "cost": 2.4276e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "RideSharing_2_GetRide",
+      "probabilities": {
+       "RideSharing_2_GetRide": 1,
+       "Music_3_LookupMusic": 0,
+       "Music_3_PlayMedia": 0
+      },
+      "confidence": 1
+     },
+     "choice": "RideSharing_2_GetRide",
+     "probabilities": {
+      "RideSharing_2_GetRide": 1,
+      "Music_3_LookupMusic": 0,
+      "Music_3_PlayMedia": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 1204,
+     "cost": 6.45e-05,
+     "in_tok": 590,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -2361,6 +3028,55 @@
       "Travel_1_FindAttractions": 0
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 516,
+     "in_tok": 675,
+     "out_tok": 90,
+     "cost": 2.835e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Media_3_FindMovies",
+      "probabilities": {
+       "Media_3_PlayMovie": 0,
+       "Media_3_FindMovies": 1,
+       "Music_3_LookupMusic": 0,
+       "Music_3_PlayMedia": 0,
+       "Travel_1_FindAttractions": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Media_3_FindMovies",
+     "probabilities": {
+      "Media_3_PlayMovie": 0,
+      "Media_3_FindMovies": 1,
+      "Music_3_LookupMusic": 0,
+      "Music_3_PlayMedia": 0,
+      "Travel_1_FindAttractions": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 786,
+     "cost": 7.620000000000001e-05,
+     "in_tok": 707,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      3,
+      1,
+      2,
+      4
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -2497,6 +3213,49 @@
       "ApplicationSettingsApi.get_application_configs": 0
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 538,
+     "in_tok": 533,
+     "out_tok": 64,
+     "cost": 2.2386e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "website_configuration_api.get_websites",
+      "probabilities": {
+       "ApplicationSettingsApi.get_service_configs": 0,
+       "website_configuration_api.get_websites": 1,
+       "ApplicationSettingsApi.get_application_configs": 0
+      },
+      "confidence": 1
+     },
+     "choice": "website_configuration_api.get_websites",
+     "probabilities": {
+      "ApplicationSettingsApi.get_service_configs": 0,
+      "website_configuration_api.get_websites": 1,
+      "ApplicationSettingsApi.get_application_configs": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 944,
+     "cost": 6.35e-05,
+     "in_tok": 580,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      2,
+      1
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -2633,6 +3392,49 @@
       "Services_4_FindProvider": 1
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 525,
+     "in_tok": 548,
+     "out_tok": 63,
+     "cost": 2.3016e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Services_4_FindProvider",
+      "probabilities": {
+       "Movies_3_FindMovies": 0,
+       "Services_4_BookAppointment": 0,
+       "Services_4_FindProvider": 1
+      },
+      "confidence": 1
+     },
+     "choice": "Services_4_FindProvider",
+     "probabilities": {
+      "Movies_3_FindMovies": 0,
+      "Services_4_BookAppointment": 0,
+      "Services_4_FindProvider": 1
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 836,
+     "cost": 6.2e-05,
+     "in_tok": 565,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      2,
+      0
+     ],
+     "raw_text": "{\"answer\": \"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -2791,6 +3593,55 @@
       "Music_3_PlayMedia": 0
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 508,
+     "in_tok": 651,
+     "out_tok": 90,
+     "cost": 2.7342e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Media_3_FindMovies",
+      "probabilities": {
+       "Music_3_LookupMusic": 0,
+       "Travel_1_FindAttractions": 0,
+       "Media_3_FindMovies": 1,
+       "Media_3_PlayMovie": 0,
+       "Music_3_PlayMedia": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Media_3_FindMovies",
+     "probabilities": {
+      "Music_3_LookupMusic": 0,
+      "Travel_1_FindAttractions": 0,
+      "Media_3_FindMovies": 1,
+      "Media_3_PlayMovie": 0,
+      "Music_3_PlayMedia": 0
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 1042,
+     "cost": 7.340000000000001e-05,
+     "in_tok": 679,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      3,
+      4,
+      1,
+      2,
+      0
+     ],
+     "raw_text": "{\"answer\":\"D\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -2927,6 +3778,49 @@
       "create_infra_alert_config": 0.01
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 509,
+     "in_tok": 559,
+     "out_tok": 56,
+     "cost": 2.3478e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "find_infra_alert_config_versions",
+      "probabilities": {
+       "create_website_alert_config": 0,
+       "find_infra_alert_config_versions": 1,
+       "create_infra_alert_config": 0
+      },
+      "confidence": 1
+     },
+     "choice": "find_infra_alert_config_versions",
+     "probabilities": {
+      "create_website_alert_config": 0,
+      "find_infra_alert_config_versions": 1,
+      "create_infra_alert_config": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 777,
+     "cost": 6.65e-05,
+     "in_tok": 610,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      1,
+      0
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -3074,6 +3968,52 @@
       "RentalCars_3_GetCarsAvailable": 1
      },
      "pred_index": 3
+    },
+    "jev14": {
+     "ms": 528,
+     "in_tok": 674,
+     "out_tok": 87,
+     "cost": 2.8308e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "RentalCars_3_GetCarsAvailable",
+      "probabilities": {
+       "RentalCars_3_ReserveCar": 0,
+       "Events_3_BuyEventTickets": 0,
+       "Events_3_FindEvents": 0,
+       "RentalCars_3_GetCarsAvailable": 1
+      },
+      "confidence": 1
+     },
+     "choice": "RentalCars_3_GetCarsAvailable",
+     "probabilities": {
+      "RentalCars_3_ReserveCar": 0,
+      "Events_3_BuyEventTickets": 0,
+      "Events_3_FindEvents": 0,
+      "RentalCars_3_GetCarsAvailable": 1
+     },
+     "pred_index": 3
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 3,
+     "probs": null,
+     "ms": 729,
+     "cost": 7.61e-05,
+     "in_tok": 706,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      3,
+      1,
+      0
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -3199,6 +4139,46 @@
       "youtube.check_videos": 1
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 617,
+     "in_tok": 474,
+     "out_tok": 40,
+     "cost": 1.9908e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "youtube.check_videos",
+      "probabilities": {
+       "youtube.get_video_rating": 0,
+       "youtube.check_videos": 1
+      },
+      "confidence": 1
+     },
+     "choice": "youtube.check_videos",
+     "probabilities": {
+      "youtube.get_video_rating": 0,
+      "youtube.check_videos": 1
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 1017,
+     "cost": 5.56e-05,
+     "in_tok": 501,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -3357,6 +4337,55 @@
       "repository_api.update_repository": 0
      },
      "pred_index": 3
+    },
+    "jev14": {
+     "ms": 532,
+     "in_tok": 639,
+     "out_tok": 97,
+     "cost": 2.6838e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "version_api.VersionApi.get_version",
+      "probabilities": {
+       "badge_api.BadgeApi.get_project_vulnerabilities_badge": 0,
+       "project_api.update_project": 0,
+       "project_api.ProjectApi.get_project_by_name_and_version": 0,
+       "version_api.VersionApi.get_version": 1,
+       "repository_api.update_repository": 0
+      },
+      "confidence": 1
+     },
+     "choice": "version_api.VersionApi.get_version",
+     "probabilities": {
+      "badge_api.BadgeApi.get_project_vulnerabilities_badge": 0,
+      "project_api.update_project": 0,
+      "project_api.ProjectApi.get_project_by_name_and_version": 0,
+      "version_api.VersionApi.get_version": 1,
+      "repository_api.update_repository": 0
+     },
+     "pred_index": 3
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 3,
+     "probs": null,
+     "ms": 1547,
+     "cost": 7.240000000000001e-05,
+     "in_tok": 669,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      4,
+      0,
+      3,
+      2,
+      1
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -3482,6 +4511,46 @@
       "Homes_2_ScheduleVisit": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 546,
+     "in_tok": 558,
+     "out_tok": 52,
+     "cost": 2.3436e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Homes_2_FindHomeByArea",
+      "probabilities": {
+       "Homes_2_FindHomeByArea": 1,
+       "Homes_2_ScheduleVisit": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Homes_2_FindHomeByArea",
+     "probabilities": {
+      "Homes_2_FindHomeByArea": 1,
+      "Homes_2_ScheduleVisit": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 1031,
+     "cost": 6.670000000000001e-05,
+     "in_tok": 612,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\": \"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -3607,6 +4676,46 @@
       "view_service_provider_profile": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 608,
+     "in_tok": 520,
+     "out_tok": 40,
+     "cost": 2.184e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "get_service_providers",
+      "probabilities": {
+       "get_service_providers": 0.99,
+       "view_service_provider_profile": 0.01
+      },
+      "confidence": 0.98
+     },
+     "choice": "get_service_providers",
+     "probabilities": {
+      "get_service_providers": 0.99,
+      "view_service_provider_profile": 0.01
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 935,
+     "cost": 5.92e-05,
+     "in_tok": 537,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\": \"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -3743,6 +4852,49 @@
       "Music_3_LookupMusic": 1
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 560,
+     "in_tok": 544,
+     "out_tok": 64,
+     "cost": 2.2848e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Music_3_LookupMusic",
+      "probabilities": {
+       "Weather_1_GetWeather": 0,
+       "Music_3_PlayMedia": 0.01,
+       "Music_3_LookupMusic": 0.99
+      },
+      "confidence": 0.98
+     },
+     "choice": "Music_3_LookupMusic",
+     "probabilities": {
+      "Weather_1_GetWeather": 0,
+      "Music_3_PlayMedia": 0.01,
+      "Music_3_LookupMusic": 0.99
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 757,
+     "cost": 6.1e-05,
+     "in_tok": 555,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      2,
+      0
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -3901,6 +5053,55 @@
       "add_postgres_server": 0
      },
      "pred_index": 3
+    },
+    "jev14": {
+     "ms": 548,
+     "in_tok": 644,
+     "out_tok": 67,
+     "cost": 2.7048e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "add_mtnards_server",
+      "probabilities": {
+       "default_function": 0,
+       "list_servers": 0,
+       "dartfx_help": 0,
+       "add_mtnards_server": 1,
+       "add_postgres_server": 0
+      },
+      "confidence": 1
+     },
+     "choice": "add_mtnards_server",
+     "probabilities": {
+      "default_function": 0,
+      "list_servers": 0,
+      "dartfx_help": 0,
+      "add_mtnards_server": 1,
+      "add_postgres_server": 0
+     },
+     "pred_index": 3
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 3,
+     "probs": null,
+     "ms": 933,
+     "cost": 7.620000000000001e-05,
+     "in_tok": 707,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      3,
+      1,
+      2,
+      4
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -4048,6 +5249,52 @@
       "order_status_check": 0
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 587,
+     "in_tok": 537,
+     "out_tok": 52,
+     "cost": 2.2554e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "inventory_management",
+      "probabilities": {
+       "get_product_details": 0.21,
+       "inventory_management": 0.79,
+       "product_search": 0,
+       "order_status_check": 0
+      },
+      "confidence": 0.72
+     },
+     "choice": "inventory_management",
+     "probabilities": {
+      "get_product_details": 0.21,
+      "inventory_management": 0.79,
+      "product_search": 0,
+      "order_status_check": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 2624,
+     "cost": 0.00011970000000000001,
+     "in_tok": 557,
+     "out_tok": 128,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -4206,6 +5453,55 @@
       "Movies_1_FindMovies": 0.96
      },
      "pred_index": 4
+    },
+    "jev14": {
+     "ms": 597,
+     "in_tok": 695,
+     "out_tok": 93,
+     "cost": 2.919e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Movies_1_FindMovies",
+      "probabilities": {
+       "Music_3_PlayMedia": 0,
+       "Music_3_LookupMusic": 0,
+       "Movies_1_BuyMovieTickets": 0,
+       "Movies_1_GetTimesForMovie": 0,
+       "Movies_1_FindMovies": 1
+      },
+      "confidence": 1
+     },
+     "choice": "Movies_1_FindMovies",
+     "probabilities": {
+      "Music_3_PlayMedia": 0,
+      "Music_3_LookupMusic": 0,
+      "Movies_1_BuyMovieTickets": 0,
+      "Movies_1_GetTimesForMovie": 0,
+      "Movies_1_FindMovies": 1
+     },
+     "pred_index": 4
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 4,
+     "probs": null,
+     "ms": 804,
+     "cost": 7.94e-05,
+     "in_tok": 739,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      3,
+      4,
+      0,
+      1,
+      2
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -4353,6 +5649,52 @@
       "Events_3_FindEvents": 1
      },
      "pred_index": 3
+    },
+    "jev14": {
+     "ms": 567,
+     "in_tok": 645,
+     "out_tok": 81,
+     "cost": 2.709e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Events_3_FindEvents",
+      "probabilities": {
+       "Events_3_BuyEventTickets": 0,
+       "Hotels_4_SearchHotel": 0,
+       "Hotels_4_ReserveHotel": 0,
+       "Events_3_FindEvents": 1
+      },
+      "confidence": 1
+     },
+     "choice": "Events_3_FindEvents",
+     "probabilities": {
+      "Events_3_BuyEventTickets": 0,
+      "Hotels_4_SearchHotel": 0,
+      "Hotels_4_ReserveHotel": 0,
+      "Events_3_FindEvents": 1
+     },
+     "pred_index": 3
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 3,
+     "probs": null,
+     "ms": 1569,
+     "cost": 7.43e-05,
+     "in_tok": 688,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -4478,6 +5820,46 @@
       "Hotels_4_ReserveHotel": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 421,
+     "in_tok": 477,
+     "out_tok": 55,
+     "cost": 2.0034e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Hotels_4_SearchHotel",
+      "probabilities": {
+       "Hotels_4_SearchHotel": 1,
+       "Hotels_4_ReserveHotel": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Hotels_4_SearchHotel",
+     "probabilities": {
+      "Hotels_4_SearchHotel": 1,
+      "Hotels_4_ReserveHotel": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 869,
+     "cost": 5.440000000000001e-05,
+     "in_tok": 489,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\": \"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -4636,6 +6018,55 @@
       "Flights_4_SearchOnewayFlight": 0
      },
      "pred_index": 3
+    },
+    "jev14": {
+     "ms": 539,
+     "in_tok": 784,
+     "out_tok": 104,
+     "cost": 3.2928e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Weather_1_GetWeather",
+      "probabilities": {
+       "RentalCars_3_ReserveCar": 0,
+       "RentalCars_3_GetCarsAvailable": 0,
+       "Flights_4_SearchRoundtripFlights": 0,
+       "Weather_1_GetWeather": 1,
+       "Flights_4_SearchOnewayFlight": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Weather_1_GetWeather",
+     "probabilities": {
+      "RentalCars_3_ReserveCar": 0,
+      "RentalCars_3_GetCarsAvailable": 0,
+      "Flights_4_SearchRoundtripFlights": 0,
+      "Weather_1_GetWeather": 1,
+      "Flights_4_SearchOnewayFlight": 0
+     },
+     "pred_index": 3
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 3,
+     "probs": null,
+     "ms": 939,
+     "cost": 9.010000000000001e-05,
+     "in_tok": 846,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      3,
+      1,
+      0,
+      4,
+      2
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -4772,6 +6203,49 @@
       "Restaurants_2_FindRestaurants": 1
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 526,
+     "in_tok": 596,
+     "out_tok": 75,
+     "cost": 2.5032e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Restaurants_2_FindRestaurants",
+      "probabilities": {
+       "RideSharing_2_GetRide": 0,
+       "Restaurants_2_ReserveRestaurant": 0,
+       "Restaurants_2_FindRestaurants": 1
+      },
+      "confidence": 1
+     },
+     "choice": "Restaurants_2_FindRestaurants",
+     "probabilities": {
+      "RideSharing_2_GetRide": 0,
+      "Restaurants_2_ReserveRestaurant": 0,
+      "Restaurants_2_FindRestaurants": 1
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 1092,
+     "cost": 6.809999999999999e-05,
+     "in_tok": 626,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      1,
+      0
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -4897,6 +6371,46 @@
       "angleToXAxis.calculate": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 520,
+     "in_tok": 462,
+     "out_tok": 46,
+     "cost": 1.9404e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "EuclideanDistance.calculate",
+      "probabilities": {
+       "EuclideanDistance.calculate": 1,
+       "angleToXAxis.calculate": 0
+      },
+      "confidence": 1
+     },
+     "choice": "EuclideanDistance.calculate",
+     "probabilities": {
+      "EuclideanDistance.calculate": 1,
+      "angleToXAxis.calculate": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 953,
+     "cost": 5.17e-05,
+     "in_tok": 462,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\": \"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -5066,6 +6580,58 @@
       "Alarm_1_AddAlarm": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 511,
+     "in_tok": 729,
+     "out_tok": 102,
+     "cost": 3.0618e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Music_3_LookupMusic",
+      "probabilities": {
+       "Music_3_PlayMedia": 0.27,
+       "Alarm_1_GetAlarms": 0,
+       "Music_3_LookupMusic": 0.73,
+       "Media_3_FindMovies": 0,
+       "Media_3_PlayMovie": 0,
+       "Alarm_1_AddAlarm": 0
+      },
+      "confidence": 0.68
+     },
+     "choice": "Music_3_LookupMusic",
+     "probabilities": {
+      "Music_3_PlayMedia": 0.27,
+      "Alarm_1_GetAlarms": 0,
+      "Music_3_LookupMusic": 0.73,
+      "Media_3_FindMovies": 0,
+      "Media_3_PlayMovie": 0,
+      "Alarm_1_AddAlarm": 0
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 1543,
+     "cost": 0.0001182,
+     "in_tok": 777,
+     "out_tok": 81,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      3,
+      5,
+      4,
+      0,
+      1,
+      2
+     ],
+     "raw_text": "{\"answer\":\"F\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -5191,6 +6757,46 @@
       "Homes_2_FindHomeByArea": 1
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 483,
+     "in_tok": 554,
+     "out_tok": 52,
+     "cost": 2.3268e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Homes_2_FindHomeByArea",
+      "probabilities": {
+       "Homes_2_ScheduleVisit": 0,
+       "Homes_2_FindHomeByArea": 1
+      },
+      "confidence": 1
+     },
+     "choice": "Homes_2_FindHomeByArea",
+     "probabilities": {
+      "Homes_2_ScheduleVisit": 0,
+      "Homes_2_FindHomeByArea": 1
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 1050,
+     "cost": 6.6e-05,
+     "in_tok": 605,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\": \"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -5338,6 +6944,52 @@
       "find_restaurants": 1
      },
      "pred_index": 3
+    },
+    "jev14": {
+     "ms": 542,
+     "in_tok": 533,
+     "out_tok": 57,
+     "cost": 2.2386e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "find_restaurants",
+      "probabilities": {
+       "find_instrument": 0,
+       "get_stock_info": 0,
+       "sports.match_schedule": 0,
+       "find_restaurants": 1
+      },
+      "confidence": 1
+     },
+     "choice": "find_restaurants",
+     "probabilities": {
+      "find_instrument": 0,
+      "get_stock_info": 0,
+      "sports.match_schedule": 0,
+      "find_restaurants": 1
+     },
+     "pred_index": 3
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 3,
+     "probs": null,
+     "ms": 781,
+     "cost": 6.220000000000001e-05,
+     "in_tok": 567,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "raw_text": "{\"answer\":\"D\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -5463,6 +7115,46 @@
       "Trains_1_FindTrains": 1
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 505,
+     "in_tok": 538,
+     "out_tok": 54,
+     "cost": 2.2596e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Trains_1_FindTrains",
+      "probabilities": {
+       "Trains_1_GetTrainTickets": 0,
+       "Trains_1_FindTrains": 1
+      },
+      "confidence": 1
+     },
+     "choice": "Trains_1_FindTrains",
+     "probabilities": {
+      "Trains_1_GetTrainTickets": 0,
+      "Trains_1_FindTrains": 1
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 704,
+     "cost": 5.91e-05,
+     "in_tok": 536,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\": \"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -5599,6 +7291,49 @@
       "Restaurants_2_FindRestaurants": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 521,
+     "in_tok": 588,
+     "out_tok": 69,
+     "cost": 2.4696e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Movies_3_FindMovies",
+      "probabilities": {
+       "Movies_3_FindMovies": 1,
+       "Restaurants_2_ReserveRestaurant": 0,
+       "Restaurants_2_FindRestaurants": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Movies_3_FindMovies",
+     "probabilities": {
+      "Movies_3_FindMovies": 1,
+      "Restaurants_2_ReserveRestaurant": 0,
+      "Restaurants_2_FindRestaurants": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 908,
+     "cost": 6.790000000000001e-05,
+     "in_tok": 624,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      1,
+      0
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -5721,6 +7456,46 @@
       "uber.ride2": 0.01
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 595,
+     "in_tok": 487,
+     "out_tok": 38,
+     "cost": 2.0454e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "uber.ride",
+      "probabilities": {
+       "uber.ride": 1,
+       "uber.ride2": 0
+      },
+      "confidence": 1
+     },
+     "choice": "uber.ride",
+     "probabilities": {
+      "uber.ride": 1,
+      "uber.ride2": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 718,
+     "cost": 5.830000000000001e-05,
+     "in_tok": 528,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -5857,6 +7632,49 @@
       "Movies_1_FindMovies": 0.01
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 610,
+     "in_tok": 590,
+     "out_tok": 68,
+     "cost": 2.478e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Movies_1_BuyMovieTickets",
+      "probabilities": {
+       "Movies_1_BuyMovieTickets": 0.83,
+       "Movies_1_GetTimesForMovie": 0.16,
+       "Movies_1_FindMovies": 0.01
+      },
+      "confidence": 0.74
+     },
+     "choice": "Movies_1_BuyMovieTickets",
+     "probabilities": {
+      "Movies_1_BuyMovieTickets": 0.83,
+      "Movies_1_GetTimesForMovie": 0.16,
+      "Movies_1_FindMovies": 0.01
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 1045,
+     "cost": 9.340000000000001e-05,
+     "in_tok": 614,
+     "out_tok": 64,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      1,
+      0
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -5993,6 +7811,49 @@
       "basketball.player_stats.get": 1
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 577,
+     "in_tok": 504,
+     "out_tok": 62,
+     "cost": 2.1168e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "basketball.player_stats.get",
+      "probabilities": {
+       "basketball.game_stats.get": 0,
+       "basketball.team_stats.get": 0,
+       "basketball.player_stats.get": 1
+      },
+      "confidence": 1
+     },
+     "choice": "basketball.player_stats.get",
+     "probabilities": {
+      "basketball.game_stats.get": 0,
+      "basketball.team_stats.get": 0,
+      "basketball.player_stats.get": 1
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 1028,
+     "cost": 5.71e-05,
+     "in_tok": 516,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      2,
+      1
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -6129,6 +7990,49 @@
       "RideSharing_2_GetRide": 1
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 589,
+     "in_tok": 602,
+     "out_tok": 69,
+     "cost": 2.5284e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "RideSharing_2_GetRide",
+      "probabilities": {
+       "Music_3_PlayMedia": 0,
+       "Music_3_LookupMusic": 0,
+       "RideSharing_2_GetRide": 1
+      },
+      "confidence": 1
+     },
+     "choice": "RideSharing_2_GetRide",
+     "probabilities": {
+      "Music_3_PlayMedia": 0,
+      "Music_3_LookupMusic": 0,
+      "RideSharing_2_GetRide": 1
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 1062,
+     "cost": 6.77e-05,
+     "in_tok": 622,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -6265,6 +8169,49 @@
       "modify_painting": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 466,
+     "in_tok": 491,
+     "out_tok": 48,
+     "cost": 2.0622e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "prediction.evolution",
+      "probabilities": {
+       "prediction.evolution": 1,
+       "calculate_probability": 0,
+       "modify_painting": 0
+      },
+      "confidence": 1
+     },
+     "choice": "prediction.evolution",
+     "probabilities": {
+      "prediction.evolution": 1,
+      "calculate_probability": 0,
+      "modify_painting": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 804,
+     "cost": 5.67e-05,
+     "in_tok": 512,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1,
+      2
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -6401,6 +8348,49 @@
       "events_api.EventsApi.kubernetes_info_events": 1
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 530,
+     "in_tok": 691,
+     "out_tok": 66,
+     "cost": 2.9022e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "events_api.EventsApi.kubernetes_info_events",
+      "probabilities": {
+       "agent_monitoring_events": 0,
+       "events_api.EventsApi.get_events": 0.09,
+       "events_api.EventsApi.kubernetes_info_events": 0.91
+      },
+      "confidence": 0.86
+     },
+     "choice": "events_api.EventsApi.kubernetes_info_events",
+     "probabilities": {
+      "agent_monitoring_events": 0,
+      "events_api.EventsApi.get_events": 0.09,
+      "events_api.EventsApi.kubernetes_info_events": 0.91
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 780,
+     "cost": 8.37e-05,
+     "in_tok": 782,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      1,
+      0
+     ],
+     "raw_text": "{\"answer\": \"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -6537,6 +8527,49 @@
       "calculate_distance": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 652,
+     "in_tok": 470,
+     "out_tok": 46,
+     "cost": 1.974e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "traffic_estimate",
+      "probabilities": {
+       "traffic_estimate": 1,
+       "weather_forecast": 0,
+       "calculate_distance": 0
+      },
+      "confidence": 1
+     },
+     "choice": "traffic_estimate",
+     "probabilities": {
+      "traffic_estimate": 1,
+      "weather_forecast": 0,
+      "calculate_distance": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 1144,
+     "cost": 5.41e-05,
+     "in_tok": 486,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1,
+      2
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -6750,6 +8783,70 @@
       "rename_server": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 453,
+     "in_tok": 854,
+     "out_tok": 106,
+     "cost": 3.5868e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "dartfx_help",
+      "probabilities": {
+       "dartfx_help": 1,
+       "add_postgres_server": 0,
+       "list_files": 0,
+       "list_servers": 0,
+       "close_project": 0,
+       "connect_to_server": 0,
+       "add_mtnards_server": 0,
+       "open_project": 0,
+       "default_function": 0,
+       "rename_server": 0
+      },
+      "confidence": 1
+     },
+     "choice": "dartfx_help",
+     "probabilities": {
+      "dartfx_help": 1,
+      "add_postgres_server": 0,
+      "list_files": 0,
+      "list_servers": 0,
+      "close_project": 0,
+      "connect_to_server": 0,
+      "add_mtnards_server": 0,
+      "open_project": 0,
+      "default_function": 0,
+      "rename_server": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 923,
+     "cost": 9.97e-05,
+     "in_tok": 942,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      8,
+      5,
+      3,
+      1,
+      7,
+      2,
+      0,
+      4,
+      9,
+      6
+     ],
+     "raw_text": "{\"answer\":\"G\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -6875,6 +8972,46 @@
       "Events_3_FindEvents": 1
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 432,
+     "in_tok": 488,
+     "out_tok": 51,
+     "cost": 2.0496e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Events_3_FindEvents",
+      "probabilities": {
+       "Events_3_BuyEventTickets": 0,
+       "Events_3_FindEvents": 1
+      },
+      "confidence": 1
+     },
+     "choice": "Events_3_FindEvents",
+     "probabilities": {
+      "Events_3_BuyEventTickets": 0,
+      "Events_3_FindEvents": 1
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 945,
+     "cost": 5.35e-05,
+     "in_tok": 480,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\": \"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -7022,6 +9159,52 @@
       "whole_foods.check_price": 1
      },
      "pred_index": 3
+    },
+    "jev14": {
+     "ms": 398,
+     "in_tok": 528,
+     "out_tok": 61,
+     "cost": 2.2176e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "whole_foods.check_price",
+      "probabilities": {
+       "geometry.area_circle": 0,
+       "calculate_shortest_distance": 0,
+       "find_recipes": 0,
+       "whole_foods.check_price": 1
+      },
+      "confidence": 1
+     },
+     "choice": "whole_foods.check_price",
+     "probabilities": {
+      "geometry.area_circle": 0,
+      "calculate_shortest_distance": 0,
+      "find_recipes": 0,
+      "whole_foods.check_price": 1
+     },
+     "pred_index": 3
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 3,
+     "probs": null,
+     "ms": 893,
+     "cost": 6.230000000000001e-05,
+     "in_tok": 568,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -7180,6 +9363,55 @@
       "acl_api.delete_mapping": 0
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 421,
+     "in_tok": 641,
+     "out_tok": 85,
+     "cost": 2.6922e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "version_api.VersionApi.get_version",
+      "probabilities": {
+       "analysis_api.AnalysisApi.retrieve_analysis": 0,
+       "acl_api.add_mapping": 0,
+       "version_api.VersionApi.get_version": 1,
+       "acl_api.AclApi.retrieve_projects": 0,
+       "acl_api.delete_mapping": 0
+      },
+      "confidence": 1
+     },
+     "choice": "version_api.VersionApi.get_version",
+     "probabilities": {
+      "analysis_api.AnalysisApi.retrieve_analysis": 0,
+      "acl_api.add_mapping": 0,
+      "version_api.VersionApi.get_version": 1,
+      "acl_api.AclApi.retrieve_projects": 0,
+      "acl_api.delete_mapping": 0
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 1019,
+     "cost": 7.829999999999999e-05,
+     "in_tok": 728,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      3,
+      2,
+      4,
+      1,
+      0
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -7316,6 +9548,49 @@
       "RideSharing_2_GetRide": 0
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 567,
+     "in_tok": 591,
+     "out_tok": 75,
+     "cost": 2.4822e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Restaurants_2_FindRestaurants",
+      "probabilities": {
+       "Restaurants_2_ReserveRestaurant": 0,
+       "Restaurants_2_FindRestaurants": 1,
+       "RideSharing_2_GetRide": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Restaurants_2_FindRestaurants",
+     "probabilities": {
+      "Restaurants_2_ReserveRestaurant": 0,
+      "Restaurants_2_FindRestaurants": 1,
+      "RideSharing_2_GetRide": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 908,
+     "cost": 6.69e-05,
+     "in_tok": 614,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      0,
+      2
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -7463,6 +9738,52 @@
       "Payment_1_RequestPayment": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 499,
+     "in_tok": 648,
+     "out_tok": 77,
+     "cost": 2.7216e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Events_3_FindEvents",
+      "probabilities": {
+       "Events_3_FindEvents": 1,
+       "Events_3_BuyEventTickets": 0,
+       "Payment_1_MakePayment": 0,
+       "Payment_1_RequestPayment": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Events_3_FindEvents",
+     "probabilities": {
+      "Events_3_FindEvents": 1,
+      "Events_3_BuyEventTickets": 0,
+      "Payment_1_MakePayment": 0,
+      "Payment_1_RequestPayment": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 864,
+     "cost": 7.310000000000002e-05,
+     "in_tok": 676,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      3,
+      1,
+      0
+     ],
+     "raw_text": "{\"answer\":\"D\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -7610,6 +9931,52 @@
       "Media_3_FindMovies": 0
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 514,
+     "in_tok": 592,
+     "out_tok": 76,
+     "cost": 2.4864e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Music_3_PlayMedia",
+      "probabilities": {
+       "Media_3_PlayMovie": 0,
+       "Music_3_LookupMusic": 0,
+       "Music_3_PlayMedia": 1,
+       "Media_3_FindMovies": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Music_3_PlayMedia",
+     "probabilities": {
+      "Media_3_PlayMovie": 0,
+      "Music_3_LookupMusic": 0,
+      "Music_3_PlayMedia": 1,
+      "Media_3_FindMovies": 0
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 913,
+     "cost": 6.659999999999999e-05,
+     "in_tok": 611,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1,
+      3,
+      2
+     ],
+     "raw_text": "{\"answer\":\"D\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -7757,6 +10124,52 @@
       "Homes_2_FindHomeByArea": 1
      },
      "pred_index": 3
+    },
+    "jev14": {
+     "ms": 508,
+     "in_tok": 646,
+     "out_tok": 77,
+     "cost": 2.7132e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Homes_2_FindHomeByArea",
+      "probabilities": {
+       "Alarm_1_GetAlarms": 0,
+       "Alarm_1_AddAlarm": 0,
+       "Homes_2_ScheduleVisit": 0,
+       "Homes_2_FindHomeByArea": 1
+      },
+      "confidence": 1
+     },
+     "choice": "Homes_2_FindHomeByArea",
+     "probabilities": {
+      "Alarm_1_GetAlarms": 0,
+      "Alarm_1_AddAlarm": 0,
+      "Homes_2_ScheduleVisit": 0,
+      "Homes_2_FindHomeByArea": 1
+     },
+     "pred_index": 3
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 3,
+     "probs": null,
+     "ms": 1118,
+     "cost": 7.73e-05,
+     "in_tok": 718,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -7893,6 +10306,49 @@
       "get_sensor_readings_latest": 0.02
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 467,
+     "in_tok": 653,
+     "out_tok": 60,
+     "cost": 2.7426e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "get_sensor_readings_history",
+      "probabilities": {
+       "get_sensor_readings_history": 0.88,
+       "get_sensor_readings_history_by_interval": 0.11,
+       "get_sensor_readings_latest": 0.01
+      },
+      "confidence": 0.82
+     },
+     "choice": "get_sensor_readings_history",
+     "probabilities": {
+      "get_sensor_readings_history": 0.88,
+      "get_sensor_readings_history_by_interval": 0.11,
+      "get_sensor_readings_latest": 0.01
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 826,
+     "cost": 7.66e-05,
+     "in_tok": 711,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      0,
+      2
+     ],
+     "raw_text": "{\"answer\": \"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -8029,6 +10485,49 @@
       "map_service.get_directions": 0
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 435,
+     "in_tok": 498,
+     "out_tok": 53,
+     "cost": 2.0916e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "geometry.area_triangle",
+      "probabilities": {
+       "science_history.get_invention": 0,
+       "geometry.area_triangle": 1,
+       "map_service.get_directions": 0
+      },
+      "confidence": 1
+     },
+     "choice": "geometry.area_triangle",
+     "probabilities": {
+      "science_history.get_invention": 0,
+      "geometry.area_triangle": 1,
+      "map_service.get_directions": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 705,
+     "cost": 5.55e-05,
+     "in_tok": 500,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -8165,6 +10664,49 @@
       "Hotels_2_BookHouse": 0
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 579,
+     "in_tok": 571,
+     "out_tok": 68,
+     "cost": 2.3982e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Hotels_2_SearchHouse",
+      "probabilities": {
+       "Travel_1_FindAttractions": 0,
+       "Hotels_2_SearchHouse": 1,
+       "Hotels_2_BookHouse": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Hotels_2_SearchHouse",
+     "probabilities": {
+      "Travel_1_FindAttractions": 0,
+      "Hotels_2_SearchHouse": 1,
+      "Hotels_2_BookHouse": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 809,
+     "cost": 6.41e-05,
+     "in_tok": 586,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      2,
+      1
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -8312,6 +10854,52 @@
       "Services_4_BookAppointment": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 505,
+     "in_tok": 602,
+     "out_tok": 77,
+     "cost": 2.5284e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Services_1_FindProvider",
+      "probabilities": {
+       "Services_1_FindProvider": 1,
+       "Services_4_FindProvider": 0,
+       "Services_1_BookAppointment": 0,
+       "Services_4_BookAppointment": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Services_1_FindProvider",
+     "probabilities": {
+      "Services_1_FindProvider": 1,
+      "Services_4_FindProvider": 0,
+      "Services_1_BookAppointment": 0,
+      "Services_4_BookAppointment": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 1105,
+     "cost": 6.77e-05,
+     "in_tok": 622,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "raw_text": "{\"answer\":\"D\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -8492,6 +11080,61 @@
       "adriel_experiences_and_education": 0
      },
      "pred_index": 3
+    },
+    "jev14": {
+     "ms": 507,
+     "in_tok": 754,
+     "out_tok": 101,
+     "cost": 3.1668e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "adriel_tech_stack",
+      "probabilities": {
+       "detail_adriel_project": 0,
+       "adriel_detail_experience_and_education": 0,
+       "help": 0,
+       "adriel_tech_stack": 1,
+       "adriel_list_projects": 0,
+       "adriel_contact": 0,
+       "adriel_experiences_and_education": 0
+      },
+      "confidence": 1
+     },
+     "choice": "adriel_tech_stack",
+     "probabilities": {
+      "detail_adriel_project": 0,
+      "adriel_detail_experience_and_education": 0,
+      "help": 0,
+      "adriel_tech_stack": 1,
+      "adriel_list_projects": 0,
+      "adriel_contact": 0,
+      "adriel_experiences_and_education": 0
+     },
+     "pred_index": 3
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 3,
+     "probs": null,
+     "ms": 1289,
+     "cost": 8.71e-05,
+     "in_tok": 816,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      6,
+      4,
+      1,
+      0,
+      5,
+      3,
+      2
+     ],
+     "raw_text": "{\"answer\":\"F\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -8628,6 +11271,49 @@
       "set_website_geo_mapping_rules": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 511,
+     "in_tok": 533,
+     "out_tok": 58,
+     "cost": 2.2386e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "get_website_geo_mapping_rules",
+      "probabilities": {
+       "get_website_geo_mapping_rules": 1,
+       "get_mobile_app_geo_mapping_rules": 0,
+       "set_website_geo_mapping_rules": 0
+      },
+      "confidence": 1
+     },
+     "choice": "get_website_geo_mapping_rules",
+     "probabilities": {
+      "get_website_geo_mapping_rules": 1,
+      "get_mobile_app_geo_mapping_rules": 0,
+      "set_website_geo_mapping_rules": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 820,
+     "cost": 6.47e-05,
+     "in_tok": 592,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -8819,6 +11505,64 @@
       "Events_3_FindEvents": 0.98
      },
      "pred_index": 7
+    },
+    "jev14": {
+     "ms": 495,
+     "in_tok": 1026,
+     "out_tok": 145,
+     "cost": 4.3092e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Events_3_FindEvents",
+      "probabilities": {
+       "Hotels_4_SearchHotel": 0,
+       "Hotels_4_ReserveHotel": 0,
+       "Flights_4_SearchRoundtripFlights": 0,
+       "Buses_3_BuyBusTicket": 0,
+       "Buses_3_FindBus": 0,
+       "Events_3_BuyEventTickets": 0,
+       "Flights_4_SearchOnewayFlight": 0,
+       "Events_3_FindEvents": 1
+      },
+      "confidence": 1
+     },
+     "choice": "Events_3_FindEvents",
+     "probabilities": {
+      "Hotels_4_SearchHotel": 0,
+      "Hotels_4_ReserveHotel": 0,
+      "Flights_4_SearchRoundtripFlights": 0,
+      "Buses_3_BuyBusTicket": 0,
+      "Buses_3_FindBus": 0,
+      "Events_3_BuyEventTickets": 0,
+      "Flights_4_SearchOnewayFlight": 0,
+      "Events_3_FindEvents": 1
+     },
+     "pred_index": 7
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 7,
+     "probs": null,
+     "ms": 1235,
+     "cost": 0.00012080000000000001,
+     "in_tok": 1153,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      4,
+      6,
+      0,
+      5,
+      3,
+      7,
+      1
+     ],
+     "raw_text": "{\"answer\":\"G\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -8955,6 +11699,49 @@
       "Events_3_BuyEventTickets": 0.01
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 435,
+     "in_tok": 545,
+     "out_tok": 64,
+     "cost": 2.289e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Events_3_FindEvents",
+      "probabilities": {
+       "Movies_3_FindMovies": 0.42,
+       "Events_3_FindEvents": 0.58,
+       "Events_3_BuyEventTickets": 0
+      },
+      "confidence": 0.37
+     },
+     "choice": "Events_3_FindEvents",
+     "probabilities": {
+      "Movies_3_FindMovies": 0.42,
+      "Events_3_FindEvents": 0.58,
+      "Events_3_BuyEventTickets": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 1151,
+     "cost": 6.13e-05,
+     "in_tok": 558,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      0,
+      2
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -9080,6 +11867,46 @@
       "Homes_2_ScheduleVisit": 1
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 539,
+     "in_tok": 535,
+     "out_tok": 52,
+     "cost": 2.247e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Homes_2_ScheduleVisit",
+      "probabilities": {
+       "Homes_2_FindHomeByArea": 0,
+       "Homes_2_ScheduleVisit": 1
+      },
+      "confidence": 1
+     },
+     "choice": "Homes_2_ScheduleVisit",
+     "probabilities": {
+      "Homes_2_FindHomeByArea": 0,
+      "Homes_2_ScheduleVisit": 1
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 1143,
+     "cost": 6.240000000000001e-05,
+     "in_tok": 569,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\": \"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -9216,6 +12043,49 @@
       "Services_1_BookAppointment": 0
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 577,
+     "in_tok": 533,
+     "out_tok": 63,
+     "cost": 2.2386e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Services_1_FindProvider",
+      "probabilities": {
+       "Weather_1_GetWeather": 0,
+       "Services_1_FindProvider": 1,
+       "Services_1_BookAppointment": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Services_1_FindProvider",
+     "probabilities": {
+      "Weather_1_GetWeather": 0,
+      "Services_1_FindProvider": 1,
+      "Services_1_BookAppointment": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 750,
+     "cost": 5.97e-05,
+     "in_tok": 542,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      2,
+      0
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -9363,6 +12233,52 @@
       "soccer.get_last_match": 1
      },
      "pred_index": 3
+    },
+    "jev14": {
+     "ms": 553,
+     "in_tok": 540,
+     "out_tok": 61,
+     "cost": 2.268e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "soccer.get_last_match",
+      "probabilities": {
+       "building.get_dimensions": 0,
+       "random_forest.train": 0,
+       "plot_sine_wave": 0,
+       "soccer.get_last_match": 1
+      },
+      "confidence": 1
+     },
+     "choice": "soccer.get_last_match",
+     "probabilities": {
+      "building.get_dimensions": 0,
+      "random_forest.train": 0,
+      "plot_sine_wave": 0,
+      "soccer.get_last_match": 1
+     },
+     "pred_index": 3
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 3,
+     "probs": null,
+     "ms": 767,
+     "cost": 6.290000000000001e-05,
+     "in_tok": 574,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      3,
+      1,
+      0
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -9488,6 +12404,46 @@
       "Hotels_4_SearchHotel": 1
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 529,
+     "in_tok": 504,
+     "out_tok": 55,
+     "cost": 2.1168e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Hotels_4_SearchHotel",
+      "probabilities": {
+       "Hotels_4_ReserveHotel": 0,
+       "Hotels_4_SearchHotel": 1
+      },
+      "confidence": 1
+     },
+     "choice": "Hotels_4_SearchHotel",
+     "probabilities": {
+      "Hotels_4_ReserveHotel": 0,
+      "Hotels_4_SearchHotel": 1
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 728,
+     "cost": 5.7900000000000005e-05,
+     "in_tok": 524,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\": \"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -9646,6 +12602,55 @@
       "Flights_4_SearchRoundtripFlights": 1
      },
      "pred_index": 4
+    },
+    "jev14": {
+     "ms": 483,
+     "in_tok": 805,
+     "out_tok": 107,
+     "cost": 3.381e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Flights_4_SearchRoundtripFlights",
+      "probabilities": {
+       "Hotels_2_BookHouse": 0,
+       "Travel_1_FindAttractions": 0,
+       "Hotels_2_SearchHouse": 0,
+       "Flights_4_SearchOnewayFlight": 0,
+       "Flights_4_SearchRoundtripFlights": 1
+      },
+      "confidence": 1
+     },
+     "choice": "Flights_4_SearchRoundtripFlights",
+     "probabilities": {
+      "Hotels_2_BookHouse": 0,
+      "Travel_1_FindAttractions": 0,
+      "Hotels_2_SearchHouse": 0,
+      "Flights_4_SearchOnewayFlight": 0,
+      "Flights_4_SearchRoundtripFlights": 1
+     },
+     "pred_index": 4
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 4,
+     "probs": null,
+     "ms": 897,
+     "cost": 9.340000000000001e-05,
+     "in_tok": 879,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      0,
+      1,
+      3,
+      4
+     ],
+     "raw_text": "{\"answer\":\"E\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -9771,6 +12776,46 @@
       "Hotels_2_SearchHouse": 1
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 526,
+     "in_tok": 501,
+     "out_tok": 54,
+     "cost": 2.1042e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Hotels_2_SearchHouse",
+      "probabilities": {
+       "Hotels_2_BookHouse": 0,
+       "Hotels_2_SearchHouse": 1
+      },
+      "confidence": 1
+     },
+     "choice": "Hotels_2_SearchHouse",
+     "probabilities": {
+      "Hotels_2_BookHouse": 0,
+      "Hotels_2_SearchHouse": 1
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 841,
+     "cost": 5.65e-05,
+     "in_tok": 510,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -9929,6 +12974,55 @@
       "version_api.VersionApi.get_version": 1
      },
      "pred_index": 4
+    },
+    "jev14": {
+     "ms": 627,
+     "in_tok": 685,
+     "out_tok": 109,
+     "cost": 2.877e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "version_api.VersionApi.get_version",
+      "probabilities": {
+       "badge_api.BadgeApi.get_project_policy_violations_badge1": 0,
+       "project_api.ProjectApi.get_project_by_name_and_version": 0,
+       "project_api.update_project": 0,
+       "badge_api.BadgeApi.get_project_vulnerabilities_badge": 0,
+       "version_api.VersionApi.get_version": 1
+      },
+      "confidence": 1
+     },
+     "choice": "version_api.VersionApi.get_version",
+     "probabilities": {
+      "badge_api.BadgeApi.get_project_policy_violations_badge1": 0,
+      "project_api.ProjectApi.get_project_by_name_and_version": 0,
+      "project_api.update_project": 0,
+      "badge_api.BadgeApi.get_project_vulnerabilities_badge": 0,
+      "version_api.VersionApi.get_version": 1
+     },
+     "pred_index": 4
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 4,
+     "probs": null,
+     "ms": 1102,
+     "cost": 7.620000000000001e-05,
+     "in_tok": 707,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      0,
+      1,
+      4,
+      3
+     ],
+     "raw_text": "{\"answer\":\"D\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -10065,6 +13159,49 @@
       "find_recipe": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 577,
+     "in_tok": 488,
+     "out_tok": 49,
+     "cost": 2.0496e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "poker_probability.full_house",
+      "probabilities": {
+       "poker_probability.full_house": 1,
+       "hospital.locate": 0,
+       "find_recipe": 0
+      },
+      "confidence": 1
+     },
+     "choice": "poker_probability.full_house",
+     "probabilities": {
+      "poker_probability.full_house": 1,
+      "hospital.locate": 0,
+      "find_recipe": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 1075,
+     "cost": 5.640000000000001e-05,
+     "in_tok": 509,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      1,
+      0
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -10201,6 +13338,49 @@
       "Music_3_PlayMedia": 0
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 506,
+     "in_tok": 538,
+     "out_tok": 64,
+     "cost": 2.2596e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Music_3_LookupMusic",
+      "probabilities": {
+       "Weather_1_GetWeather": 0,
+       "Music_3_LookupMusic": 1,
+       "Music_3_PlayMedia": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Music_3_LookupMusic",
+     "probabilities": {
+      "Weather_1_GetWeather": 0,
+      "Music_3_LookupMusic": 1,
+      "Music_3_PlayMedia": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 915,
+     "cost": 5.91e-05,
+     "in_tok": 536,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      2,
+      0
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -10337,6 +13517,49 @@
       "currency_conversion.get_rate": 1
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 482,
+     "in_tok": 497,
+     "out_tok": 50,
+     "cost": 2.0874e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "currency_conversion.get_rate",
+      "probabilities": {
+       "currency_conversion.get_latest_rate": 0,
+       "currency_conversion.convert": 0,
+       "currency_conversion.get_rate": 1
+      },
+      "confidence": 1
+     },
+     "choice": "currency_conversion.get_rate",
+     "probabilities": {
+      "currency_conversion.get_latest_rate": 0,
+      "currency_conversion.convert": 0,
+      "currency_conversion.get_rate": 1
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 935,
+     "cost": 5.92e-05,
+     "in_tok": 537,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      2,
+      0
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -10495,6 +13718,55 @@
       "RentalCars_3_ReserveCar": 0
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 485,
+     "in_tok": 783,
+     "out_tok": 96,
+     "cost": 3.2886e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Weather_1_GetWeather",
+      "probabilities": {
+       "RentalCars_3_GetCarsAvailable": 0,
+       "Weather_1_GetWeather": 1,
+       "Homes_2_ScheduleVisit": 0,
+       "Homes_2_FindHomeByArea": 0,
+       "RentalCars_3_ReserveCar": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Weather_1_GetWeather",
+     "probabilities": {
+      "RentalCars_3_GetCarsAvailable": 0,
+      "Weather_1_GetWeather": 1,
+      "Homes_2_ScheduleVisit": 0,
+      "Homes_2_FindHomeByArea": 0,
+      "RentalCars_3_ReserveCar": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 813,
+     "cost": 9.2e-05,
+     "in_tok": 865,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      3,
+      4,
+      2,
+      1,
+      0
+     ],
+     "raw_text": "{\"answer\":\"D\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -10631,6 +13903,49 @@
       "Movies_3_FindMovies": 1
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 469,
+     "in_tok": 543,
+     "out_tok": 63,
+     "cost": 2.2806e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Movies_3_FindMovies",
+      "probabilities": {
+       "Music_3_PlayMedia": 0,
+       "Music_3_LookupMusic": 0,
+       "Movies_3_FindMovies": 1
+      },
+      "confidence": 1
+     },
+     "choice": "Movies_3_FindMovies",
+     "probabilities": {
+      "Music_3_PlayMedia": 0,
+      "Music_3_LookupMusic": 0,
+      "Movies_3_FindMovies": 1
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 1013,
+     "cost": 6.1e-05,
+     "in_tok": 555,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1,
+      2
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -10756,6 +14071,46 @@
       "todo_add": 1
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 527,
+     "in_tok": 419,
+     "out_tok": 34,
+     "cost": 1.7598e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "todo_add",
+      "probabilities": {
+       "todo_delete": 0,
+       "todo_add": 1
+      },
+      "confidence": 1
+     },
+     "choice": "todo_add",
+     "probabilities": {
+      "todo_delete": 0,
+      "todo_add": 1
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 734,
+     "cost": 4.6200000000000005e-05,
+     "in_tok": 407,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -10914,6 +14269,55 @@
       "Hotels_2_BookHouse": 0
      },
      "pred_index": 3
+    },
+    "jev14": {
+     "ms": 537,
+     "in_tok": 771,
+     "out_tok": 103,
+     "cost": 3.2382e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Travel_1_FindAttractions",
+      "probabilities": {
+       "Hotels_2_SearchHouse": 0,
+       "Flights_4_SearchRoundtripFlights": 0,
+       "Flights_4_SearchOnewayFlight": 0,
+       "Travel_1_FindAttractions": 1,
+       "Hotels_2_BookHouse": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Travel_1_FindAttractions",
+     "probabilities": {
+      "Hotels_2_SearchHouse": 0,
+      "Flights_4_SearchRoundtripFlights": 0,
+      "Flights_4_SearchOnewayFlight": 0,
+      "Travel_1_FindAttractions": 1,
+      "Hotels_2_BookHouse": 0
+     },
+     "pred_index": 3
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 3,
+     "probs": null,
+     "ms": 816,
+     "cost": 8.9e-05,
+     "in_tok": 835,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      2,
+      3,
+      1,
+      4
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -11050,6 +14454,49 @@
       "biological.calc_biomass": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 528,
+     "in_tok": 488,
+     "out_tok": 54,
+     "cost": 2.0496e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "biological.calc_energy",
+      "probabilities": {
+       "biological.calc_energy": 1,
+       "physical.calc_work": 0,
+       "biological.calc_biomass": 0
+      },
+      "confidence": 1
+     },
+     "choice": "biological.calc_energy",
+     "probabilities": {
+      "biological.calc_energy": 1,
+      "physical.calc_work": 0,
+      "biological.calc_biomass": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 521,
+     "cost": 5.5700000000000005e-05,
+     "in_tok": 502,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -11208,6 +14655,55 @@
       "Restaurants_2_FindRestaurants": 0
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 531,
+     "in_tok": 771,
+     "out_tok": 99,
+     "cost": 3.2382e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Movies_1_FindMovies",
+      "probabilities": {
+       "Restaurants_2_ReserveRestaurant": 0,
+       "Movies_1_FindMovies": 1,
+       "Movies_1_BuyMovieTickets": 0,
+       "Movies_1_GetTimesForMovie": 0,
+       "Restaurants_2_FindRestaurants": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Movies_1_FindMovies",
+     "probabilities": {
+      "Restaurants_2_ReserveRestaurant": 0,
+      "Movies_1_FindMovies": 1,
+      "Movies_1_BuyMovieTickets": 0,
+      "Movies_1_GetTimesForMovie": 0,
+      "Restaurants_2_FindRestaurants": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 937,
+     "cost": 9.11e-05,
+     "in_tok": 856,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      3,
+      2,
+      1,
+      4
+     ],
+     "raw_text": "{\"answer\":\"D\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -11333,6 +14829,46 @@
       "Alarm_1_GetAlarms": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 492,
+     "in_tok": 469,
+     "out_tok": 47,
+     "cost": 1.9698e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Alarm_1_AddAlarm",
+      "probabilities": {
+       "Alarm_1_AddAlarm": 1,
+       "Alarm_1_GetAlarms": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Alarm_1_AddAlarm",
+     "probabilities": {
+      "Alarm_1_AddAlarm": 1,
+      "Alarm_1_GetAlarms": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 937,
+     "cost": 5.36e-05,
+     "in_tok": 481,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -11480,6 +15016,52 @@
       "Events_3_BuyEventTickets": 0
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 470,
+     "in_tok": 648,
+     "out_tok": 81,
+     "cost": 2.7216e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Events_3_FindEvents",
+      "probabilities": {
+       "Hotels_4_SearchHotel": 0,
+       "Hotels_4_ReserveHotel": 0,
+       "Events_3_FindEvents": 1,
+       "Events_3_BuyEventTickets": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Events_3_FindEvents",
+     "probabilities": {
+      "Hotels_4_SearchHotel": 0,
+      "Hotels_4_ReserveHotel": 0,
+      "Events_3_FindEvents": 1,
+      "Events_3_BuyEventTickets": 0
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 760,
+     "cost": 7.44e-05,
+     "in_tok": 689,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -11638,6 +15220,55 @@
       "Flights_4_SearchRoundtripFlights": 0
      },
      "pred_index": 3
+    },
+    "jev14": {
+     "ms": 578,
+     "in_tok": 779,
+     "out_tok": 103,
+     "cost": 3.2718e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Travel_1_FindAttractions",
+      "probabilities": {
+       "Hotels_2_BookHouse": 0,
+       "Hotels_2_SearchHouse": 0,
+       "Flights_4_SearchOnewayFlight": 0,
+       "Travel_1_FindAttractions": 1,
+       "Flights_4_SearchRoundtripFlights": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Travel_1_FindAttractions",
+     "probabilities": {
+      "Hotels_2_BookHouse": 0,
+      "Hotels_2_SearchHouse": 0,
+      "Flights_4_SearchOnewayFlight": 0,
+      "Travel_1_FindAttractions": 1,
+      "Flights_4_SearchRoundtripFlights": 0
+     },
+     "pred_index": 3
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 3,
+     "probs": null,
+     "ms": 1122,
+     "cost": 8.97e-05,
+     "in_tok": 842,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      4,
+      2,
+      1,
+      0,
+      3
+     ],
+     "raw_text": "{\"answer\":\"E\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -11774,6 +15405,49 @@
       "Restaurants_2_FindRestaurants": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 525,
+     "in_tok": 600,
+     "out_tok": 69,
+     "cost": 2.52e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Movies_3_FindMovies",
+      "probabilities": {
+       "Movies_3_FindMovies": 1,
+       "Restaurants_2_ReserveRestaurant": 0,
+       "Restaurants_2_FindRestaurants": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Movies_3_FindMovies",
+     "probabilities": {
+      "Movies_3_FindMovies": 1,
+      "Restaurants_2_ReserveRestaurant": 0,
+      "Restaurants_2_FindRestaurants": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 1000,
+     "cost": 6.99e-05,
+     "in_tok": 644,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      2,
+      1
+     ],
+     "raw_text": "{\"answer\": \"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -11921,6 +15595,52 @@
       "RideSharing_2_GetRide": 0
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 503,
+     "in_tok": 672,
+     "out_tok": 81,
+     "cost": 2.8224e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Homes_2_FindHomeByArea",
+      "probabilities": {
+       "Homes_2_ScheduleVisit": 0,
+       "Messaging_1_ShareLocation": 0,
+       "Homes_2_FindHomeByArea": 1,
+       "RideSharing_2_GetRide": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Homes_2_FindHomeByArea",
+     "probabilities": {
+      "Homes_2_ScheduleVisit": 0,
+      "Messaging_1_ShareLocation": 0,
+      "Homes_2_FindHomeByArea": 1,
+      "RideSharing_2_GetRide": 0
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 949,
+     "cost": 7.890000000000001e-05,
+     "in_tok": 734,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -12057,6 +15777,49 @@
       "games.price.find": 0
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 552,
+     "in_tok": 482,
+     "out_tok": 47,
+     "cost": 2.0244e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "games.update.find",
+      "probabilities": {
+       "games.reviews.find": 0,
+       "games.update.find": 1,
+       "games.price.find": 0
+      },
+      "confidence": 1
+     },
+     "choice": "games.update.find",
+     "probabilities": {
+      "games.reviews.find": 0,
+      "games.update.find": 1,
+      "games.price.find": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 780,
+     "cost": 5.39e-05,
+     "in_tok": 484,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      0,
+      2
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -12204,6 +15967,52 @@
       "Music_3_PlayMedia": 0.01
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 536,
+     "in_tok": 609,
+     "out_tok": 77,
+     "cost": 2.5578e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Music_3_LookupMusic",
+      "probabilities": {
+       "Music_3_LookupMusic": 1,
+       "Media_3_PlayMovie": 0,
+       "Media_3_FindMovies": 0,
+       "Music_3_PlayMedia": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Music_3_LookupMusic",
+     "probabilities": {
+      "Music_3_LookupMusic": 1,
+      "Media_3_PlayMovie": 0,
+      "Media_3_FindMovies": 0,
+      "Music_3_PlayMedia": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 954,
+     "cost": 6.780000000000001e-05,
+     "in_tok": 623,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -12329,6 +16138,46 @@
       "get_service_providers": 1
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 511,
+     "in_tok": 464,
+     "out_tok": 40,
+     "cost": 1.9488e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "get_service_providers",
+      "probabilities": {
+       "view_service_provider_profile": 0.01,
+       "get_service_providers": 0.99
+      },
+      "confidence": 0.98
+     },
+     "choice": "get_service_providers",
+     "probabilities": {
+      "view_service_provider_profile": 0.01,
+      "get_service_providers": 0.99
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 1015,
+     "cost": 5.2600000000000005e-05,
+     "in_tok": 471,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -12454,6 +16303,46 @@
       "Restaurants_2_ReserveRestaurant": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 559,
+     "in_tok": 525,
+     "out_tok": 59,
+     "cost": 2.205e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Restaurants_2_FindRestaurants",
+      "probabilities": {
+       "Restaurants_2_FindRestaurants": 1,
+       "Restaurants_2_ReserveRestaurant": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Restaurants_2_FindRestaurants",
+     "probabilities": {
+      "Restaurants_2_FindRestaurants": 1,
+      "Restaurants_2_ReserveRestaurant": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 705,
+     "cost": 5.9800000000000003e-05,
+     "in_tok": 543,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -12590,6 +16479,49 @@
       "Services_1_BookAppointment": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 611,
+     "in_tok": 534,
+     "out_tok": 63,
+     "cost": 2.2428e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Services_1_FindProvider",
+      "probabilities": {
+       "Services_1_FindProvider": 1,
+       "Weather_1_GetWeather": 0,
+       "Services_1_BookAppointment": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Services_1_FindProvider",
+     "probabilities": {
+      "Services_1_FindProvider": 1,
+      "Weather_1_GetWeather": 0,
+      "Services_1_BookAppointment": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 799,
+     "cost": 6.05e-05,
+     "in_tok": 550,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -12737,6 +16669,52 @@
       "Services_1_BookAppointment": 0
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 603,
+     "in_tok": 703,
+     "out_tok": 83,
+     "cost": 2.9526e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Services_1_FindProvider",
+      "probabilities": {
+       "Restaurants_2_ReserveRestaurant": 0,
+       "Restaurants_2_FindRestaurants": 0,
+       "Services_1_FindProvider": 1,
+       "Services_1_BookAppointment": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Services_1_FindProvider",
+     "probabilities": {
+      "Restaurants_2_ReserveRestaurant": 0,
+      "Restaurants_2_FindRestaurants": 0,
+      "Services_1_FindProvider": 1,
+      "Services_1_BookAppointment": 0
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 1219,
+     "cost": 8.21e-05,
+     "in_tok": 766,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -12884,6 +16862,52 @@
       "portfolio_future_value": 0
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 609,
+     "in_tok": 566,
+     "out_tok": 71,
+     "cost": 2.3772e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "religious_history.get_papal_biography",
+      "probabilities": {
+       "publication_year.find": 0,
+       "board_game_info": 0,
+       "religious_history.get_papal_biography": 1,
+       "portfolio_future_value": 0
+      },
+      "confidence": 1
+     },
+     "choice": "religious_history.get_papal_biography",
+     "probabilities": {
+      "publication_year.find": 0,
+      "board_game_info": 0,
+      "religious_history.get_papal_biography": 1,
+      "portfolio_future_value": 0
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 939,
+     "cost": 6.36e-05,
+     "in_tok": 581,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "raw_text": "{\"answer\": \"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -13031,6 +17055,52 @@
       "discoverer.get": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 470,
+     "in_tok": 558,
+     "out_tok": 66,
+     "cost": 2.3436e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "get_museum_hours",
+      "probabilities": {
+       "get_museum_hours": 1,
+       "monopoly_odds_calculator": 0,
+       "lawsuit.check_case": 0,
+       "discoverer.get": 0
+      },
+      "confidence": 1
+     },
+     "choice": "get_museum_hours",
+     "probabilities": {
+      "get_museum_hours": 1,
+      "monopoly_odds_calculator": 0,
+      "lawsuit.check_case": 0,
+      "discoverer.get": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 893,
+     "cost": 6.440000000000001e-05,
+     "in_tok": 589,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      3,
+      1,
+      0
+     ],
+     "raw_text": "{\"answer\":\"D\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -13200,6 +17270,58 @@
       "add": 0.11
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 528,
+     "in_tok": 983,
+     "out_tok": 77,
+     "cost": 4.1286e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "duck_duck_go",
+      "probabilities": {
+       "sub": 0.02,
+       "duck_duck_go": 0.7,
+       "multiply": 0.13,
+       "fahrenheit_to_celsius": 0.06,
+       "celsius_to_fahrenheit": 0.02,
+       "add": 0.07
+      },
+      "confidence": 0.64
+     },
+     "choice": "duck_duck_go",
+     "probabilities": {
+      "sub": 0.02,
+      "duck_duck_go": 0.7,
+      "multiply": 0.13,
+      "fahrenheit_to_celsius": 0.06,
+      "celsius_to_fahrenheit": 0.02,
+      "add": 0.07
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 2423,
+     "cost": 0.0002544,
+     "in_tok": 1189,
+     "out_tok": 271,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      5,
+      2,
+      1,
+      4,
+      0,
+      3
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -13336,6 +17458,49 @@
       "EventSettingsApi.get_event_specification_infos_by_ids": 0.55
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 639,
+     "in_tok": 561,
+     "out_tok": 88,
+     "cost": 2.3562e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "EventSettingsApi.get_event_specification_infos_by_ids",
+      "probabilities": {
+       "EventSettingsApi.get_custom_event_specification": 0.3,
+       "EventSettingsApi.get_built_in_event_specifications": 0.1,
+       "EventSettingsApi.get_event_specification_infos_by_ids": 0.6
+      },
+      "confidence": 0.4
+     },
+     "choice": "EventSettingsApi.get_event_specification_infos_by_ids",
+     "probabilities": {
+      "EventSettingsApi.get_custom_event_specification": 0.3,
+      "EventSettingsApi.get_built_in_event_specifications": 0.1,
+      "EventSettingsApi.get_event_specification_infos_by_ids": 0.6
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 2241,
+     "cost": 0.00019569999999999999,
+     "in_tok": 572,
+     "out_tok": 277,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1,
+      2
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -13483,6 +17648,52 @@
       "get_sensor_readings_history": 0
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 661,
+     "in_tok": 719,
+     "out_tok": 71,
+     "cost": 3.0198e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "get_sensor_readings_latest",
+      "probabilities": {
+       "get_sensor_alerts": 0,
+       "get_sensor_readings_latest": 1,
+       "get_sensor_readings_history_by_interval": 0,
+       "get_sensor_readings_history": 0
+      },
+      "confidence": 1
+     },
+     "choice": "get_sensor_readings_latest",
+     "probabilities": {
+      "get_sensor_alerts": 0,
+      "get_sensor_readings_latest": 1,
+      "get_sensor_readings_history_by_interval": 0,
+      "get_sensor_readings_history": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 977,
+     "cost": 8.570000000000001e-05,
+     "in_tok": 802,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -13619,6 +17830,49 @@
       "Music_3_LookupMusic": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 546,
+     "in_tok": 536,
+     "out_tok": 63,
+     "cost": 2.2512e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Movies_3_FindMovies",
+      "probabilities": {
+       "Movies_3_FindMovies": 1,
+       "Music_3_PlayMedia": 0,
+       "Music_3_LookupMusic": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Movies_3_FindMovies",
+     "probabilities": {
+      "Movies_3_FindMovies": 1,
+      "Music_3_PlayMedia": 0,
+      "Music_3_LookupMusic": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 1675,
+     "cost": 5.9900000000000006e-05,
+     "in_tok": 544,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -13777,6 +18031,55 @@
       "Movies_1_FindMovies": 0.98
      },
      "pred_index": 4
+    },
+    "jev14": {
+     "ms": 476,
+     "in_tok": 689,
+     "out_tok": 93,
+     "cost": 2.8938e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Movies_1_FindMovies",
+      "probabilities": {
+       "Music_3_LookupMusic": 0,
+       "Music_3_PlayMedia": 0,
+       "Movies_1_BuyMovieTickets": 0,
+       "Movies_1_GetTimesForMovie": 0,
+       "Movies_1_FindMovies": 1
+      },
+      "confidence": 1
+     },
+     "choice": "Movies_1_FindMovies",
+     "probabilities": {
+      "Music_3_LookupMusic": 0,
+      "Music_3_PlayMedia": 0,
+      "Movies_1_BuyMovieTickets": 0,
+      "Movies_1_GetTimesForMovie": 0,
+      "Movies_1_FindMovies": 1
+     },
+     "pred_index": 4
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 4,
+     "probs": null,
+     "ms": 1178,
+     "cost": 7.85e-05,
+     "in_tok": 730,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      3,
+      0,
+      1,
+      4,
+      2
+     ],
+     "raw_text": "{\"answer\":\"D\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -13902,6 +18205,46 @@
       "Hotels_4_SearchHotel": 1
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 524,
+     "in_tok": 487,
+     "out_tok": 55,
+     "cost": 2.0454e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Hotels_4_SearchHotel",
+      "probabilities": {
+       "Hotels_4_ReserveHotel": 0.05,
+       "Hotels_4_SearchHotel": 0.95
+      },
+      "confidence": 0.9
+     },
+     "choice": "Hotels_4_SearchHotel",
+     "probabilities": {
+      "Hotels_4_ReserveHotel": 0.05,
+      "Hotels_4_SearchHotel": 0.95
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 777,
+     "cost": 5.5700000000000005e-05,
+     "in_tok": 502,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -14049,6 +18392,52 @@
       "Trains_1_GetTrainTickets": 0
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 449,
+     "in_tok": 754,
+     "out_tok": 94,
+     "cost": 3.1668e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Flights_4_SearchOnewayFlight",
+      "probabilities": {
+       "Flights_4_SearchRoundtripFlights": 0,
+       "Flights_4_SearchOnewayFlight": 1,
+       "Trains_1_FindTrains": 0,
+       "Trains_1_GetTrainTickets": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Flights_4_SearchOnewayFlight",
+     "probabilities": {
+      "Flights_4_SearchRoundtripFlights": 0,
+      "Flights_4_SearchOnewayFlight": 1,
+      "Trains_1_FindTrains": 0,
+      "Trains_1_GetTrainTickets": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 1243,
+     "cost": 8.560000000000001e-05,
+     "in_tok": 801,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -14174,6 +18563,46 @@
       "stock_price.get": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 471,
+     "in_tok": 456,
+     "out_tok": 39,
+     "cost": 1.9152e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "weather.get_weather_data",
+      "probabilities": {
+       "weather.get_weather_data": 1,
+       "stock_price.get": 0
+      },
+      "confidence": 1
+     },
+     "choice": "weather.get_weather_data",
+     "probabilities": {
+      "weather.get_weather_data": 1,
+      "stock_price.get": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 943,
+     "cost": 5.2900000000000005e-05,
+     "in_tok": 474,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -14310,6 +18739,49 @@
       "lawsuit_details.find": 0
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 466,
+     "in_tok": 506,
+     "out_tok": 52,
+     "cost": 2.1252e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "calculate_magnetic_field",
+      "probabilities": {
+       "concert_booking.book_ticket": 0,
+       "calculate_magnetic_field": 1,
+       "lawsuit_details.find": 0
+      },
+      "confidence": 1
+     },
+     "choice": "calculate_magnetic_field",
+     "probabilities": {
+      "concert_booking.book_ticket": 0,
+      "calculate_magnetic_field": 1,
+      "lawsuit_details.find": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 2268,
+     "cost": 5.9800000000000003e-05,
+     "in_tok": 543,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      0,
+      2
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -14468,6 +18940,55 @@
       "Hotels_2_SearchHouse": 0
      },
      "pred_index": 3
+    },
+    "jev14": {
+     "ms": 453,
+     "in_tok": 802,
+     "out_tok": 107,
+     "cost": 3.3684e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "Flights_4_SearchRoundtripFlights",
+      "probabilities": {
+       "Travel_1_FindAttractions": 0,
+       "Flights_4_SearchOnewayFlight": 0,
+       "Hotels_2_BookHouse": 0,
+       "Flights_4_SearchRoundtripFlights": 1,
+       "Hotels_2_SearchHouse": 0
+      },
+      "confidence": 1
+     },
+     "choice": "Flights_4_SearchRoundtripFlights",
+     "probabilities": {
+      "Travel_1_FindAttractions": 0,
+      "Flights_4_SearchOnewayFlight": 0,
+      "Hotels_2_BookHouse": 0,
+      "Flights_4_SearchRoundtripFlights": 1,
+      "Hotels_2_SearchHouse": 0
+     },
+     "pred_index": 3
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 3,
+     "probs": null,
+     "ms": 806,
+     "cost": 9.310000000000001e-05,
+     "in_tok": 876,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      3,
+      0,
+      4,
+      2
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -14615,6 +19136,52 @@
       "product_search": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 454,
+     "in_tok": 558,
+     "out_tok": 53,
+     "cost": 2.3436e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "order_status_check",
+      "probabilities": {
+       "order_status_check": 1,
+       "get_product_details": 0,
+       "inventory_management": 0,
+       "product_search": 0
+      },
+      "confidence": 1
+     },
+     "choice": "order_status_check",
+     "probabilities": {
+      "order_status_check": 1,
+      "get_product_details": 0,
+      "inventory_management": 0,
+      "product_search": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 718,
+     "cost": 6.32e-05,
+     "in_tok": 577,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   }
@@ -14661,6 +19228,20 @@
    "hit": 97,
    "ms": 55498,
    "cost": 0.0036572
+  },
+  "jev14": {
+   "n": 100,
+   "ok": 100,
+   "hit": 98,
+   "ms": 52191,
+   "cost": 0.0025314660000000013
+  },
+  "anthropic:claude-haiku-5-5:think": {
+   "n": 100,
+   "ok": 100,
+   "hit": 99,
+   "ms": 100306,
+   "cost": 0.007334799999999997
   }
  },
  "merged_runs": [
@@ -14687,6 +19268,19 @@
    "arms": [
     "luna"
    ]
+  },
+  {
+   "date": "2026-10-22",
+   "arms": [
+    "jev14"
+   ]
+  },
+  {
+   "date": "2026-12-05",
+   "arms": [
+    "anthropic:claude-haiku-5-5:think"
+   ]
   }
- ]
+ ],
+ "template_rev": "2026-10-22"
 }
