@@ -3,7 +3,7 @@
  "bench": "email-triage-priority@1",
  "items_sha256": "484315629d69ac44cdcab34617885cfa8744f6b3ec268760cc783471f58a9e11",
  "template": "generic",
- "date": "2026-10-20",
+ "date": "2026-10-22",
  "arms": {
   "glm": {
    "model": "z-ai/glm-4.7-flash",
@@ -331,6 +331,86 @@
     ]
    },
    "cache_warm": null
+  },
+  "jev14": {
+   "model": "typesafe/jev-1.14",
+   "provider": "openrouter",
+   "family": "Jev",
+   "mode": "typed",
+   "prob_source": "typed",
+   "base_url": "openrouter.ai",
+   "in_per_m": 0.042,
+   "smoke": {
+    "arm": "jev14",
+    "mode": "typed",
+    "usable": true,
+    "reasons": [
+     "뻔한 5건 중 1건 틀림 (email-triage-priority-003). 다른 팔도 틀리면 질문 결함, 이 팔만 틀리면 팔 약점"
+    ],
+    "has_logprobs": null,
+    "reasoning_tokens_zero": null,
+    "provider_match": null,
+    "mass_min": null,
+    "spread": null,
+    "distinct_p": null,
+    "n_calls": 5,
+    "smoke_acc": 0.8,
+    "cost": 0.00011176199999999999,
+    "per_item": [
+     {
+      "id": "email-triage-priority-000",
+      "target": 0,
+      "hit": 1,
+      "p": null,
+      "pred": 0
+     },
+     {
+      "id": "email-triage-priority-001",
+      "target": 1,
+      "hit": 1,
+      "p": null,
+      "pred": 1
+     },
+     {
+      "id": "email-triage-priority-002",
+      "target": 0,
+      "hit": 1,
+      "p": null,
+      "pred": 0
+     },
+     {
+      "id": "email-triage-priority-003",
+      "target": 0,
+      "hit": 0,
+      "p": null,
+      "pred": 1
+     },
+     {
+      "id": "email-triage-priority-004",
+      "target": 1,
+      "hit": 1,
+      "p": null,
+      "pred": 1
+     }
+    ]
+   },
+   "cache_warm": null
+  },
+  "anthropic:claude-haiku-5-5:think": {
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "family": "Anthropic",
+   "mode": "generative",
+   "prob_source": "none",
+   "base_url": "api.anthropic.com",
+   "in_per_m": 0.1,
+   "smoke": null,
+   "cache_warm": null,
+   "variant": "think",
+   "template_rev": "2026-10-22",
+   "thinking": "adaptive",
+   "effort": "medium",
+   "condition": "ceiling"
   }
  },
  "items": [
@@ -478,6 +558,52 @@
       "보관": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 524,
+     "in_tok": 532,
+     "out_tok": 49,
+     "cost": 2.2344e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "지금",
+      "probabilities": {
+       "지금": 0.99,
+       "오늘": 0,
+       "이번 주": 0.01,
+       "보관": 0
+      },
+      "confidence": 0.99
+     },
+     "choice": "지금",
+     "probabilities": {
+      "지금": 0.99,
+      "오늘": 0,
+      "이번 주": 0.01,
+      "보관": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 784,
+     "cost": 6.15e-05,
+     "in_tok": 560,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      3,
+      0,
+      2
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -625,6 +751,52 @@
       "보관": 0.01
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 521,
+     "in_tok": 539,
+     "out_tok": 48,
+     "cost": 2.2638e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "오늘",
+      "probabilities": {
+       "지금": 0.2,
+       "오늘": 0.8,
+       "이번 주": 0,
+       "보관": 0
+      },
+      "confidence": 0.73
+     },
+     "choice": "오늘",
+     "probabilities": {
+      "지금": 0.2,
+      "오늘": 0.8,
+      "이번 주": 0,
+      "보관": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 779,
+     "cost": 6.3e-05,
+     "in_tok": 575,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "raw_text": "{\"answer\":\"D\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -772,6 +944,52 @@
       "보관": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 522,
+     "in_tok": 524,
+     "out_tok": 49,
+     "cost": 2.2008e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "지금",
+      "probabilities": {
+       "지금": 1,
+       "오늘": 0,
+       "이번 주": 0,
+       "보관": 0
+      },
+      "confidence": 1
+     },
+     "choice": "지금",
+     "probabilities": {
+      "지금": 1,
+      "오늘": 0,
+      "이번 주": 0,
+      "보관": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 786,
+     "cost": 5.9800000000000003e-05,
+     "in_tok": 543,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      2,
+      3,
+      0
+     ],
+     "raw_text": "{\"answer\":\"D\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -919,6 +1137,52 @@
       "보관": 0.01
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 519,
+     "in_tok": 533,
+     "out_tok": 48,
+     "cost": 2.2386e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "오늘",
+      "probabilities": {
+       "지금": 0.35,
+       "오늘": 0.64,
+       "이번 주": 0.01,
+       "보관": 0
+      },
+      "confidence": 0.52
+     },
+     "choice": "오늘",
+     "probabilities": {
+      "지금": 0.35,
+      "오늘": 0.64,
+      "이번 주": 0.01,
+      "보관": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 1162,
+     "cost": 9.27e-05,
+     "in_tok": 557,
+     "out_tok": 74,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -1066,6 +1330,52 @@
       "보관": 0.01
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 518,
+     "in_tok": 533,
+     "out_tok": 48,
+     "cost": 2.2386e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "오늘",
+      "probabilities": {
+       "지금": 0.14,
+       "오늘": 0.66,
+       "이번 주": 0.2,
+       "보관": 0
+      },
+      "confidence": 0.55
+     },
+     "choice": "오늘",
+     "probabilities": {
+      "지금": 0.14,
+      "오늘": 0.66,
+      "이번 주": 0.2,
+      "보관": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 1198,
+     "cost": 0.0001132,
+     "in_tok": 557,
+     "out_tok": 115,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -1213,6 +1523,52 @@
       "보관": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 511,
+     "in_tok": 585,
+     "out_tok": 49,
+     "cost": 2.457e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "지금",
+      "probabilities": {
+       "지금": 1,
+       "오늘": 0,
+       "이번 주": 0,
+       "보관": 0
+      },
+      "confidence": 1
+     },
+     "choice": "지금",
+     "probabilities": {
+      "지금": 1,
+      "오늘": 0,
+      "이번 주": 0,
+      "보관": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 771,
+     "cost": 6.99e-05,
+     "in_tok": 644,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1,
+      3,
+      2
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -1360,6 +1716,52 @@
       "보관": 0.01
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 528,
+     "in_tok": 538,
+     "out_tok": 48,
+     "cost": 2.2596e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "오늘",
+      "probabilities": {
+       "지금": 0.01,
+       "오늘": 0.94,
+       "이번 주": 0.05,
+       "보관": 0
+      },
+      "confidence": 0.92
+     },
+     "choice": "오늘",
+     "probabilities": {
+      "지금": 0.01,
+      "오늘": 0.94,
+      "이번 주": 0.05,
+      "보관": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 1064,
+     "cost": 0.00011570000000000001,
+     "in_tok": 572,
+     "out_tok": 117,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -1507,6 +1909,52 @@
       "보관": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 521,
+     "in_tok": 537,
+     "out_tok": 48,
+     "cost": 2.2554e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "오늘",
+      "probabilities": {
+       "지금": 0.39,
+       "오늘": 0.61,
+       "이번 주": 0,
+       "보관": 0
+      },
+      "confidence": 0.48
+     },
+     "choice": "오늘",
+     "probabilities": {
+      "지금": 0.39,
+      "오늘": 0.61,
+      "이번 주": 0,
+      "보관": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 1180,
+     "cost": 6.240000000000001e-05,
+     "in_tok": 569,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -1654,6 +2102,52 @@
       "보관": 0
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 525,
+     "in_tok": 522,
+     "out_tok": 49,
+     "cost": 2.1924e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "이번 주",
+      "probabilities": {
+       "지금": 0,
+       "오늘": 0.01,
+       "이번 주": 0.99,
+       "보관": 0
+      },
+      "confidence": 0.99
+     },
+     "choice": "이번 주",
+     "probabilities": {
+      "지금": 0,
+      "오늘": 0.01,
+      "이번 주": 0.99,
+      "보관": 0
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 753,
+     "cost": 6.1e-05,
+     "in_tok": 555,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "raw_text": "{\"answer\": \"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -1801,6 +2295,52 @@
       "보관": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 523,
+     "in_tok": 524,
+     "out_tok": 49,
+     "cost": 2.2008e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "지금",
+      "probabilities": {
+       "지금": 1,
+       "오늘": 0,
+       "이번 주": 0,
+       "보관": 0
+      },
+      "confidence": 1
+     },
+     "choice": "지금",
+     "probabilities": {
+      "지금": 1,
+      "오늘": 0,
+      "이번 주": 0,
+      "보관": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 526,
+     "cost": 6.09e-05,
+     "in_tok": 554,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -1948,6 +2488,52 @@
       "보관": 1
      },
      "pred_index": 3
+    },
+    "jev14": {
+     "ms": 523,
+     "in_tok": 571,
+     "out_tok": 49,
+     "cost": 2.3982e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "보관",
+      "probabilities": {
+       "지금": 0,
+       "오늘": 0,
+       "이번 주": 0,
+       "보관": 1
+      },
+      "confidence": 1
+     },
+     "choice": "보관",
+     "probabilities": {
+      "지금": 0,
+      "오늘": 0,
+      "이번 주": 0,
+      "보관": 1
+     },
+     "pred_index": 3
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 3,
+     "probs": null,
+     "ms": 919,
+     "cost": 6.759999999999999e-05,
+     "in_tok": 621,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      3,
+      1,
+      2,
+      0
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -2095,6 +2681,52 @@
       "보관": 0
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 520,
+     "in_tok": 539,
+     "out_tok": 48,
+     "cost": 2.2638e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "오늘",
+      "probabilities": {
+       "지금": 0.24,
+       "오늘": 0.76,
+       "이번 주": 0,
+       "보관": 0
+      },
+      "confidence": 0.68
+     },
+     "choice": "오늘",
+     "probabilities": {
+      "지금": 0.24,
+      "오늘": 0.76,
+      "이번 주": 0,
+      "보관": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 1545,
+     "cost": 0.0001385,
+     "in_tok": 575,
+     "out_tok": 162,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -2242,6 +2874,52 @@
       "보관": 0.01
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 528,
+     "in_tok": 541,
+     "out_tok": 49,
+     "cost": 2.2722e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "지금",
+      "probabilities": {
+       "지금": 0.88,
+       "오늘": 0.11,
+       "이번 주": 0.01,
+       "보관": 0
+      },
+      "confidence": 0.84
+     },
+     "choice": "지금",
+     "probabilities": {
+      "지금": 0.88,
+      "오늘": 0.11,
+      "이번 주": 0.01,
+      "보관": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 911,
+     "cost": 6.32e-05,
+     "in_tok": 577,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "raw_text": "{\"answer\":\"D\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -2389,6 +3067,52 @@
       "보관": 1
      },
      "pred_index": 3
+    },
+    "jev14": {
+     "ms": 528,
+     "in_tok": 539,
+     "out_tok": 49,
+     "cost": 2.2638e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "보관",
+      "probabilities": {
+       "지금": 0,
+       "오늘": 0,
+       "이번 주": 0,
+       "보관": 1
+      },
+      "confidence": 1
+     },
+     "choice": "보관",
+     "probabilities": {
+      "지금": 0,
+      "오늘": 0,
+      "이번 주": 0,
+      "보관": 1
+     },
+     "pred_index": 3
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 3,
+     "probs": null,
+     "ms": 964,
+     "cost": 6.2e-05,
+     "in_tok": 565,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      0,
+      3,
+      2
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -2536,6 +3260,52 @@
       "보관": 1
      },
      "pred_index": 3
+    },
+    "jev14": {
+     "ms": 537,
+     "in_tok": 532,
+     "out_tok": 49,
+     "cost": 2.2344e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "보관",
+      "probabilities": {
+       "지금": 0,
+       "오늘": 0,
+       "이번 주": 0,
+       "보관": 1
+      },
+      "confidence": 1
+     },
+     "choice": "보관",
+     "probabilities": {
+      "지금": 0,
+      "오늘": 0,
+      "이번 주": 0,
+      "보관": 1
+     },
+     "pred_index": 3
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 3,
+     "probs": null,
+     "ms": 943,
+     "cost": 6.16e-05,
+     "in_tok": 561,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "raw_text": "{\"answer\":\"D\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -2683,6 +3453,52 @@
       "보관": 0.01
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 519,
+     "in_tok": 529,
+     "out_tok": 48,
+     "cost": 2.2218e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "오늘",
+      "probabilities": {
+       "지금": 0.07,
+       "오늘": 0.89,
+       "이번 주": 0.04,
+       "보관": 0
+      },
+      "confidence": 0.85
+     },
+     "choice": "오늘",
+     "probabilities": {
+      "지금": 0.07,
+      "오늘": 0.89,
+      "이번 주": 0.04,
+      "보관": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 1194,
+     "cost": 0.00010520000000000001,
+     "in_tok": 552,
+     "out_tok": 100,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "raw_text": "{\"answer\": \"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -2830,6 +3646,52 @@
       "보관": 0.91
      },
      "pred_index": 3
+    },
+    "jev14": {
+     "ms": 536,
+     "in_tok": 523,
+     "out_tok": 49,
+     "cost": 2.1966e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "보관",
+      "probabilities": {
+       "지금": 0.01,
+       "오늘": 0.01,
+       "이번 주": 0.02,
+       "보관": 0.96
+      },
+      "confidence": 0.95
+     },
+     "choice": "보관",
+     "probabilities": {
+      "지금": 0.01,
+      "오늘": 0.01,
+      "이번 주": 0.02,
+      "보관": 0.96
+     },
+     "pred_index": 3
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 3,
+     "probs": null,
+     "ms": 950,
+     "cost": 6.12e-05,
+     "in_tok": 557,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      0,
+      3,
+      2
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -2977,6 +3839,52 @@
       "보관": 0
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 528,
+     "in_tok": 527,
+     "out_tok": 49,
+     "cost": 2.2134e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "이번 주",
+      "probabilities": {
+       "지금": 0,
+       "오늘": 0,
+       "이번 주": 1,
+       "보관": 0
+      },
+      "confidence": 1
+     },
+     "choice": "이번 주",
+     "probabilities": {
+      "지금": 0,
+      "오늘": 0,
+      "이번 주": 1,
+      "보관": 0
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 781,
+     "cost": 6.240000000000001e-05,
+     "in_tok": 569,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -3124,6 +4032,52 @@
       "보관": 0.04
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 523,
+     "in_tok": 573,
+     "out_tok": 49,
+     "cost": 2.4066e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "이번 주",
+      "probabilities": {
+       "지금": 0,
+       "오늘": 0.02,
+       "이번 주": 0.98,
+       "보관": 0
+      },
+      "confidence": 0.97
+     },
+     "choice": "이번 주",
+     "probabilities": {
+      "지금": 0,
+      "오늘": 0.02,
+      "이번 주": 0.98,
+      "보관": 0
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 773,
+     "cost": 6.82e-05,
+     "in_tok": 627,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -3271,6 +4225,52 @@
       "보관": 0.03
      },
      "pred_index": 1
+    },
+    "jev14": {
+     "ms": 522,
+     "in_tok": 528,
+     "out_tok": 48,
+     "cost": 2.2176e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "오늘",
+      "probabilities": {
+       "지금": 0.36,
+       "오늘": 0.64,
+       "이번 주": 0,
+       "보관": 0
+      },
+      "confidence": 0.52
+     },
+     "choice": "오늘",
+     "probabilities": {
+      "지금": 0.36,
+      "오늘": 0.64,
+      "이번 주": 0,
+      "보관": 0
+     },
+     "pred_index": 1
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 1,
+     "probs": null,
+     "ms": 5011,
+     "cost": 0.0004713,
+     "in_tok": 558,
+     "out_tok": 831,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "raw_text": "{\"answer\":\"D\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -3418,6 +4418,52 @@
       "보관": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 532,
+     "in_tok": 535,
+     "out_tok": 49,
+     "cost": 2.247e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "지금",
+      "probabilities": {
+       "지금": 0.76,
+       "오늘": 0.24,
+       "이번 주": 0,
+       "보관": 0
+      },
+      "confidence": 0.68
+     },
+     "choice": "지금",
+     "probabilities": {
+      "지금": 0.76,
+      "오늘": 0.24,
+      "이번 주": 0,
+      "보관": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 971,
+     "cost": 6.19e-05,
+     "in_tok": 564,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -3565,6 +4611,52 @@
       "보관": 1
      },
      "pred_index": 3
+    },
+    "jev14": {
+     "ms": 521,
+     "in_tok": 557,
+     "out_tok": 49,
+     "cost": 2.3394e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "보관",
+      "probabilities": {
+       "지금": 0,
+       "오늘": 0,
+       "이번 주": 0.01,
+       "보관": 0.99
+      },
+      "confidence": 0.99
+     },
+     "choice": "보관",
+     "probabilities": {
+      "지금": 0,
+      "오늘": 0,
+      "이번 주": 0.01,
+      "보관": 0.99
+     },
+     "pred_index": 3
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 3,
+     "probs": null,
+     "ms": 987,
+     "cost": 6.480000000000002e-05,
+     "in_tok": 593,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      3,
+      1,
+      0
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -3712,6 +4804,52 @@
       "보관": 1
      },
      "pred_index": 3
+    },
+    "jev14": {
+     "ms": 521,
+     "in_tok": 533,
+     "out_tok": 49,
+     "cost": 2.2386e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "보관",
+      "probabilities": {
+       "지금": 0,
+       "오늘": 0,
+       "이번 주": 0.01,
+       "보관": 0.99
+      },
+      "confidence": 0.99
+     },
+     "choice": "보관",
+     "probabilities": {
+      "지금": 0,
+      "오늘": 0,
+      "이번 주": 0.01,
+      "보관": 0.99
+     },
+     "pred_index": 3
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 3,
+     "probs": null,
+     "ms": 761,
+     "cost": 6.2e-05,
+     "in_tok": 565,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -3859,6 +4997,52 @@
       "보관": 0.02
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 516,
+     "in_tok": 529,
+     "out_tok": 49,
+     "cost": 2.2218e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "이번 주",
+      "probabilities": {
+       "지금": 0.03,
+       "오늘": 0.17,
+       "이번 주": 0.8,
+       "보관": 0
+      },
+      "confidence": 0.73
+     },
+     "choice": "이번 주",
+     "probabilities": {
+      "지금": 0.03,
+      "오늘": 0.17,
+      "이번 주": 0.8,
+      "보관": 0
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 1130,
+     "cost": 0.0001054,
+     "in_tok": 559,
+     "out_tok": 99,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      3,
+      1,
+      2,
+      0
+     ],
+     "raw_text": "{\"answer\":\"C\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -4006,6 +5190,52 @@
       "보관": 0.01
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 524,
+     "in_tok": 533,
+     "out_tok": 49,
+     "cost": 2.2386e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "이번 주",
+      "probabilities": {
+       "지금": 0.02,
+       "오늘": 0.05,
+       "이번 주": 0.93,
+       "보관": 0
+      },
+      "confidence": 0.91
+     },
+     "choice": "이번 주",
+     "probabilities": {
+      "지금": 0.02,
+      "오늘": 0.05,
+      "이번 주": 0.93,
+      "보관": 0
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 1379,
+     "cost": 0.0001022,
+     "in_tok": 557,
+     "out_tok": 93,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "raw_text": "{\"answer\":\"A\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -4153,6 +5383,52 @@
       "보관": 1
      },
      "pred_index": 3
+    },
+    "jev14": {
+     "ms": 521,
+     "in_tok": 571,
+     "out_tok": 49,
+     "cost": 2.3982e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "보관",
+      "probabilities": {
+       "지금": 0,
+       "오늘": 0,
+       "이번 주": 0,
+       "보관": 1
+      },
+      "confidence": 1
+     },
+     "choice": "보관",
+     "probabilities": {
+      "지금": 0,
+      "오늘": 0,
+      "이번 주": 0,
+      "보관": 1
+     },
+     "pred_index": 3
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 3,
+     "probs": null,
+     "ms": 1127,
+     "cost": 6.530000000000002e-05,
+     "in_tok": 598,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "raw_text": "{\"answer\":\"D\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -4300,6 +5576,52 @@
       "보관": 0
      },
      "pred_index": 0
+    },
+    "jev14": {
+     "ms": 517,
+     "in_tok": 543,
+     "out_tok": 49,
+     "cost": 2.2806e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "지금",
+      "probabilities": {
+       "지금": 0.99,
+       "오늘": 0.01,
+       "이번 주": 0,
+       "보관": 0
+      },
+      "confidence": 0.99
+     },
+     "choice": "지금",
+     "probabilities": {
+      "지금": 0.99,
+      "오늘": 0.01,
+      "이번 주": 0,
+      "보관": 0
+     },
+     "pred_index": 0
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 0,
+     "probs": null,
+     "ms": 952,
+     "cost": 6.3e-05,
+     "in_tok": 575,
+     "out_tok": 11,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "raw_text": "{\"answer\":\"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   },
@@ -4447,6 +5769,52 @@
       "보관": 0.02
      },
      "pred_index": 2
+    },
+    "jev14": {
+     "ms": 513,
+     "in_tok": 527,
+     "out_tok": 49,
+     "cost": 2.2134e-05,
+     "model": "typesafe/jev-1.14-20261014",
+     "err": null,
+     "raw": {
+      "type": "choice",
+      "choice": "이번 주",
+      "probabilities": {
+       "지금": 0.17,
+       "오늘": 0.18,
+       "이번 주": 0.63,
+       "보관": 0.02
+      },
+      "confidence": 0.51
+     },
+     "choice": "이번 주",
+     "probabilities": {
+      "지금": 0.17,
+      "오늘": 0.18,
+      "이번 주": 0.63,
+      "보관": 0.02
+     },
+     "pred_index": 2
+    },
+    "anthropic:claude-haiku-5-5:think": {
+     "pred_index": 2,
+     "probs": null,
+     "ms": 1195,
+     "cost": 0.0001001,
+     "in_tok": 556,
+     "out_tok": 89,
+     "err": null,
+     "prob_source": "none",
+     "provider": "anthropic",
+     "order": [
+      1,
+      2,
+      0,
+      3
+     ],
+     "raw_text": "{\"answer\": \"B\"}",
+     "answer_format": "json-schema-enum+think:medium"
     }
    }
   }
@@ -4493,6 +5861,20 @@
    "hit": 26,
    "ms": 14292,
    "cost": 0.0008233000000000001
+  },
+  "jev14": {
+   "n": 28,
+   "ok": 28,
+   "hit": 27,
+   "ms": 14641,
+   "cost": 0.000634074
+  },
+  "anthropic:claude-haiku-5-5:think": {
+   "n": 28,
+   "ok": 28,
+   "hit": 28,
+   "ms": 31496,
+   "cost": 0.002546
   }
  },
  "merged_runs": [
@@ -4513,6 +5895,19 @@
    "arms": [
     "luna"
    ]
+  },
+  {
+   "date": "2026-10-22",
+   "arms": [
+    "jev14"
+   ]
+  },
+  {
+   "date": "2026-12-05",
+   "arms": [
+    "anthropic:claude-haiku-5-5:think"
+   ]
   }
- ]
+ ],
+ "template_rev": "2026-10-22"
 }
