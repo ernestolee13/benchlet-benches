@@ -43,7 +43,7 @@ question: '이 문항은 질문과 선택지가 서로 어긋나는가
 
   banban 문항은 질문과 두 선택지가 같은 것을 물어야 한다. 질문이 묻는 대상과 선택지가 제시하는 대상이 어긋나면 안 되고, 두 선택지는 서로
   배타적이어야 한다.'
-published_at: '2026-10-20'
+published_at: '2026-12-05'
 type: binary
 classes:
 - OK
@@ -56,7 +56,7 @@ label_source_mix:
   judged: 0
   outcome: 0
 experiment:
-  date: '2026-10-20'
+  date: '2026-10-22'
   template: legacy-seed
   runner: benchlet
   arms:
@@ -134,6 +134,70 @@ experiment:
         cost: 0.00023999999999999998
         per_item: []
       cache_warm: null
+    jev14:
+      model: typesafe/jev-1.14
+      provider: openrouter
+      family: Jev
+      mode: typed
+      prob_source: typed
+      base_url: openrouter.ai
+      in_per_m: 0.042
+      smoke:
+        arm: jev14
+        mode: typed
+        usable: true
+        reasons: []
+        has_logprobs: null
+        reasoning_tokens_zero: null
+        provider_match: null
+        mass_min: null
+        spread: null
+        distinct_p: null
+        n_calls: 5
+        smoke_acc: 1.0
+        cost: 8.4672e-05
+        per_item:
+        - id: fit-002
+          target: 0
+          hit: 1
+          p: 0.84
+          pred: null
+        - id: fit-009
+          target: 0
+          hit: 1
+          p: 0.57
+          pred: null
+        - id: fit-000
+          target: 0
+          hit: 1
+          p: 0.94
+          pred: null
+        - id: fit-003
+          target: 1
+          hit: 1
+          p: 0.34
+          pred: null
+        - id: fit-006
+          target: 1
+          hit: 1
+          p: 0.42
+          pred: null
+      cache_warm: null
+    anthropic:claude-haiku-5-5:think:
+      model: claude-haiku-5-5
+      provider: anthropic
+      family: Anthropic
+      mode: generative
+      prob_source: none
+      base_url: api.anthropic.com
+      in_per_m: 0.1
+      smoke: null
+      cache_warm: null
+      variant: think
+      template_rev: '2026-10-22'
+      thinking: adaptive
+      effort: medium
+      condition: ceiling
   protocol:
     decision_rule: 이진 0.5, 다지 argmax. 임계·온도 보정 없음
     logprob_call:
@@ -195,7 +259,7 @@ result_summary:
     brier: 0.10397083333333333
     n: 48
     prob_source: typed
-    model: typesafe/jev-1.13
+    model: typesafe/jev-1.14
     source_badge: author-run
   luna:
     acc: 0.8958333333333334
@@ -219,3 +283,27 @@ result_summary:
     prob_source: none
     model: claude-haiku-5-5
     source_badge: author-run
+  jev14:
+    acc: 0.8958333333333334
+    ci95:
+    - 0.7783231187385907
+    - 0.9546789490988217
+    auroc: 0.9730902777777778
+    brier: 0.10298958333333334
+    n: 48
+    prob_source: typed
+    model: typesafe/jev-1.14
+    source_badge: author-run
+  anthropic:claude-haiku-5-5:think:
+    acc: 0.5625
+    ci95:
+    - 0.4227477150100165
+    - 0.6929894535958907
+    auroc: 0.6666666666666666
+    brier: 0.359375
+    n: 48
+    prob_source: none
+    model: claude-haiku-5-5
+    source_badge: author-run
+    condition: ceiling
+    variant: think
