@@ -51,7 +51,7 @@ keywords:
 owner: ernestolee13
 n: 88
 choices_note: null
-published_at: '2026-11-01'
+published_at: '2026-12-05'
 type: binary
 classes:
 - CLEAN
@@ -246,6 +246,21 @@ experiment:
           p: 0.05
           pred: null
       cache_warm: null
+    anthropic:claude-haiku-5-5:think:
+      model: claude-haiku-5-5
+      provider: anthropic
+      family: Anthropic
+      mode: generative
+      prob_source: none
+      base_url: api.anthropic.com
+      in_per_m: 0.1
+      smoke: null
+      cache_warm: null
+      variant: think
+      template_rev: '2026-10-22'
+      thinking: adaptive
+      effort: medium
+      condition: ceiling
   protocol:
     decision_rule: 이진 0.5, 다지 argmax. 임계·온도 보정 없음
     logprob_call:
@@ -342,3 +357,16 @@ result_summary:
     prob_source: typed
     model: openai/gpt-6-luna-decisions
     source_badge: author-run
+  anthropic:claude-haiku-5-5:think:
+    acc: 0.9772727272727273
+    ci95:
+    - 0.9208730093704058
+    - 0.9937452028558621
+    auroc: 0.9885416666666667
+    brier: 0.022727272727272728
+    n: 88
+    prob_source: none
+    model: claude-haiku-5-5
+    source_badge: author-run
+    condition: ceiling
+    variant: think
