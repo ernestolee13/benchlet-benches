@@ -46,7 +46,7 @@ question: '이 요약 문장이 편집 규범을 위반하는가
   요약은 사실만 담은 한 문장이어야 한다. 다음은 규범 위반이다. (1) 판단·비난이 담긴 어휘를 쓴다 (2) 강조나 논평을 시사하는 부사를 쓴다
   (예: 매우, 무려, 심지어, 결국) (3) 두 문장 이상이다 (4) 추정·의혹 표현으로 끝난다 (5) 느낌표나 물음표로 끝난다 (6) 사실 서술에
   기자나 편집자의 평가를 덧붙인다.'
-published_at: '2026-10-20'
+published_at: '2026-12-05'
 type: binary
 classes:
 - CLEAN
@@ -62,7 +62,7 @@ label_source_mix:
   judged: 0
   outcome: 0
 experiment:
-  date: '2026-10-20'
+  date: '2026-10-22'
   template: legacy-seed
   runner: benchlet
   arms:
@@ -141,6 +141,70 @@ experiment:
         cost: 0.00040590000000000005
         per_item: []
       cache_warm: null
+    jev14:
+      model: typesafe/jev-1.14
+      provider: openrouter
+      family: Jev
+      mode: typed
+      prob_source: typed
+      base_url: openrouter.ai
+      in_per_m: 0.042
+      smoke:
+        arm: jev14
+        mode: typed
+        usable: true
+        reasons: []
+        has_logprobs: null
+        reasoning_tokens_zero: null
+        provider_match: null
+        mass_min: null
+        spread: null
+        distinct_p: null
+        n_calls: 5
+        smoke_acc: 1.0
+        cost: 0.000109956
+        per_item:
+        - id: norm-001
+          target: 0
+          hit: 1
+          p: 0.96
+          pred: null
+        - id: norm-005
+          target: 0
+          hit: 1
+          p: 0.97
+          pred: null
+        - id: norm-033
+          target: 0
+          hit: 1
+          p: 0.68
+          pred: null
+        - id: norm-000
+          target: 1
+          hit: 1
+          p: 0.1
+          pred: null
+        - id: norm-003
+          target: 1
+          hit: 1
+          p: 0.12
+          pred: null
+      cache_warm: null
+    anthropic:claude-haiku-5-5:think:
+      model: claude-haiku-5-5
+      provider: anthropic
+      family: Anthropic
+      mode: generative
+      prob_source: none
+      base_url: api.anthropic.com
+      in_per_m: 0.1
+      smoke: null
+      cache_warm: null
+      variant: think
+      template_rev: '2026-10-22'
+      thinking: adaptive
+      effort: medium
+      condition: ceiling
   protocol:
     decision_rule: 이진 0.5, 다지 argmax. 임계·온도 보정 없음
     logprob_call:
@@ -202,7 +266,7 @@ result_summary:
     brier: 0.03948166666666666
     n: 60
     prob_source: typed
-    model: typesafe/jev-1.13
+    model: typesafe/jev-1.14
     source_badge: author-run
   luna:
     acc: 0.8833333333333333
@@ -226,3 +290,27 @@ result_summary:
     prob_source: none
     model: claude-haiku-5-5
     source_badge: author-run
+  jev14:
+    acc: 0.9833333333333333
+    ci95:
+    - 0.911446617732205
+    - 0.9970519161391264
+    auroc: 0.9994444444444445
+    brier: 0.03745500000000002
+    n: 60
+    prob_source: typed
+    model: typesafe/jev-1.14
+    source_badge: author-run
+  anthropic:claude-haiku-5-5:think:
+    acc: 0.95
+    ci95:
+    - 0.8629926537490016
+    - 0.9828508088208587
+    auroc: 0.9666666666666667
+    brier: 0.0375
+    n: 60
+    prob_source: none
+    model: claude-haiku-5-5
+    source_badge: author-run
+    condition: ceiling
+    variant: think
