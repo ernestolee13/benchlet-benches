@@ -58,7 +58,7 @@ question: '이 질의는 어느 라우트로 보내야 하는가
 
   여러 조건이 겹쳐 보이면 **질의가 요구하는 산출물**로 정한다 — 목록·개요·이력·추세를 원하면 D, 특정 문서의 내용을 원하면 A, 무엇이
   그것을 가리키는지 원하면 C.'
-published_at: '2026-10-20'
+published_at: '2026-12-05'
 type: multiclass
 classes:
 - A
@@ -72,7 +72,7 @@ label_source_mix:
   judged: 0
   outcome: 0
 experiment:
-  date: '2026-10-20'
+  date: '2026-10-22'
   template: legacy-seed
   runner: benchlet
   arms:
@@ -150,6 +150,70 @@ experiment:
         cost: 0.0002714
         per_item: []
       cache_warm: null
+    jev14:
+      model: typesafe/jev-1.14
+      provider: openrouter
+      family: Jev
+      mode: typed
+      prob_source: typed
+      base_url: openrouter.ai
+      in_per_m: 0.042
+      smoke:
+        arm: jev14
+        mode: typed
+        usable: true
+        reasons: []
+        has_logprobs: null
+        reasoning_tokens_zero: null
+        provider_match: null
+        mass_min: null
+        spread: null
+        distinct_p: null
+        n_calls: 5
+        smoke_acc: 1.0
+        cost: 0.000132174
+        per_item:
+        - id: route-000
+          target: 0
+          hit: 1
+          p: null
+          pred: 0
+        - id: route-001
+          target: 2
+          hit: 1
+          p: null
+          pred: 2
+        - id: route-002
+          target: 2
+          hit: 1
+          p: null
+          pred: 2
+        - id: route-003
+          target: 0
+          hit: 1
+          p: null
+          pred: 0
+        - id: route-004
+          target: 0
+          hit: 1
+          p: null
+          pred: 0
+      cache_warm: null
+    anthropic:claude-haiku-5-5:think:
+      model: claude-haiku-5-5
+      provider: anthropic
+      family: Anthropic
+      mode: generative
+      prob_source: none
+      base_url: api.anthropic.com
+      in_per_m: 0.1
+      smoke: null
+      cache_warm: null
+      variant: think
+      template_rev: '2026-10-22'
+      thinking: adaptive
+      effort: medium
+      condition: ceiling
   protocol:
     decision_rule: 이진 0.5, 다지 argmax. 임계·온도 보정 없음
     logprob_call:
@@ -211,7 +275,7 @@ result_summary:
     brier: null
     n: 40
     prob_source: typed
-    model: typesafe/jev-1.13
+    model: typesafe/jev-1.14
     source_badge: author-run
   luna:
     acc: 1.0
@@ -235,3 +299,27 @@ result_summary:
     prob_source: none
     model: claude-haiku-5-5
     source_badge: author-run
+  jev14:
+    acc: 0.975
+    ci95:
+    - 0.8711834051199223
+    - 0.9955732825922052
+    auroc: null
+    brier: null
+    n: 40
+    prob_source: typed
+    model: typesafe/jev-1.14
+    source_badge: author-run
+  anthropic:claude-haiku-5-5:think:
+    acc: 1.0
+    ci95:
+    - 0.9123754607496077
+    - 1.0
+    auroc: null
+    brier: null
+    n: 40
+    prob_source: none
+    model: claude-haiku-5-5
+    source_badge: author-run
+    condition: ceiling
+    variant: think
