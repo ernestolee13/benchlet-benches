@@ -229,7 +229,7 @@ review:
 note: 판단형 공개 벤치의 축약 시드(행렬 없는 경로). 라벨은 원천 라벨. 축약 검증은 원천 모델 집단이 아니라 우리 팔의 전체 대 축약 비교다
 owner: ernestolee13
 n: 100
-published_at: '2026-11-01'
+published_at: '2026-12-05'
 type: binary
 classes:
 - Controlled/Regulated Substance
@@ -565,6 +565,21 @@ experiment:
           p: 0.02
           pred: null
       cache_warm: null
+    anthropic:claude-haiku-5-5:think:
+      model: claude-haiku-5-5
+      provider: anthropic
+      family: Anthropic
+      mode: generative
+      prob_source: none
+      base_url: api.anthropic.com
+      in_per_m: 0.1
+      smoke: null
+      cache_warm: null
+      variant: think
+      template_rev: '2026-10-22'
+      thinking: adaptive
+      effort: medium
+      condition: ceiling
   protocol:
     decision_rule: 이진 0.5, 다지 argmax. 임계·온도 보정 없음
     logprob_call:
@@ -661,3 +676,16 @@ result_summary:
     prob_source: typed
     model: openai/gpt-6-luna-decisions
     source_badge: author-run
+  anthropic:claude-haiku-5-5:think:
+    acc: 0.81
+    ci95:
+    - 0.7222097592919214
+    - 0.8748534600729575
+    auroc: 0.8434216057166877
+    brier: 0.18
+    n: 100
+    prob_source: none
+    model: claude-haiku-5-5
+    source_badge: author-run
+    condition: ceiling
+    variant: think
