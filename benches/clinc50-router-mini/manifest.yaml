@@ -214,7 +214,7 @@ keywords:
 - router
 owner: ernestolee13
 n: 100
-published_at: '2026-10-20'
+published_at: '2026-12-05'
 type: multiclass
 classes:
 - accept_reservations
@@ -268,7 +268,7 @@ label_source_mix:
   judged: 0
   outcome: 0
 experiment:
-  date: '2026-10-20'
+  date: '2026-10-22'
   template: generic
   runner: benchlet
   arms:
@@ -733,6 +733,72 @@ experiment:
           p: null
           pred: 43
       cache_warm: null
+    jev14:
+      model: typesafe/jev-1.14
+      provider: openrouter
+      family: Jev
+      mode: typed
+      prob_source: typed
+      base_url: openrouter.ai
+      in_per_m: 0.042
+      smoke:
+        arm: jev14
+        mode: typed
+        usable: true
+        reasons: []
+        has_logprobs: null
+        reasoning_tokens_zero: null
+        provider_match: null
+        mass_min: null
+        spread: null
+        distinct_p: null
+        n_calls: 5
+        smoke_acc: 1.0
+        cost: 0.0002289
+        per_item:
+        - id: clinc50-router-mini-0000
+          target: 39
+          hit: 1
+          p: null
+          pred: 39
+        - id: clinc50-router-mini-0001
+          target: 46
+          hit: 1
+          p: null
+          pred: 46
+        - id: clinc50-router-mini-0002
+          target: 37
+          hit: 1
+          p: null
+          pred: 37
+        - id: clinc50-router-mini-0003
+          target: 7
+          hit: 1
+          p: null
+          pred: 7
+        - id: clinc50-router-mini-0004
+          target: 43
+          hit: 1
+          p: null
+          pred: 43
+      cache_warm: null
+    anthropic:claude-haiku-5-5:think:
+      model: claude-haiku-5-5
+      provider: anthropic
+      family: Anthropic
+      mode: label
+      prob_source: none
+      base_url: api.anthropic.com
+      in_per_m: 0.1
+      smoke: null
+      cache_warm:
+        cost: 0.00013735
+        err: null
+      variant: think
+      template_rev: '2026-10-22'
+      thinking: adaptive
+      effort: medium
+      condition: ceiling
   protocol:
     decision_rule: 이진 0.5, 다지 argmax. 임계·온도 보정 없음
     logprob_call:
@@ -862,3 +928,27 @@ result_summary:
     prob_source: typed
     model: openai/gpt-6-luna-decisions
     source_badge: author-run
+  jev14:
+    acc: 0.96
+    ci95:
+    - 0.9016278276739262
+    - 0.9843369494481519
+    auroc: null
+    brier: null
+    n: 100
+    prob_source: typed
+    model: typesafe/jev-1.14
+    source_badge: author-run
+  anthropic:claude-haiku-5-5:think:
+    acc: 0.96
+    ci95:
+    - 0.9016278276739262
+    - 0.9843369494481519
+    auroc: null
+    brier: null
+    n: 100
+    prob_source: none
+    model: claude-haiku-5-5
+    source_badge: author-run
+    condition: ceiling
+    variant: think
