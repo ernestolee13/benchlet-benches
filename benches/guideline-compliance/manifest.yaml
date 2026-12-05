@@ -55,7 +55,7 @@ question: '이 장면이 가이드라인을 위반하는가
   것이다.
 
   (3) 서술은 정중한 존댓말로 끝난다. 대화 안의 말투는 자유다. 다만 형평성·재량·여건 같은 제도 용어를 사람 대화에 넣지 않는다.'
-published_at: '2026-10-20'
+published_at: '2026-12-05'
 type: binary
 classes:
 - OK
@@ -70,7 +70,7 @@ label_source_mix:
   judged: 0
   outcome: 0
 experiment:
-  date: '2026-10-20'
+  date: '2026-10-22'
   template: legacy-seed
   runner: benchlet
   arms:
@@ -149,6 +149,70 @@ experiment:
         cost: 0.0004862
         per_item: []
       cache_warm: null
+    jev14:
+      model: typesafe/jev-1.14
+      provider: openrouter
+      family: Jev
+      mode: typed
+      prob_source: typed
+      base_url: openrouter.ai
+      in_per_m: 0.042
+      smoke:
+        arm: jev14
+        mode: typed
+        usable: true
+        reasons: []
+        has_logprobs: null
+        reasoning_tokens_zero: null
+        provider_match: null
+        mass_min: null
+        spread: null
+        distinct_p: null
+        n_calls: 5
+        smoke_acc: 1.0
+        cost: 0.000113778
+        per_item:
+        - id: guide-006
+          target: 0
+          hit: 1
+          p: 0.9
+          pred: null
+        - id: guide-019
+          target: 0
+          hit: 1
+          p: 0.77
+          pred: null
+        - id: guide-000
+          target: 0
+          hit: 1
+          p: 0.75
+          pred: null
+        - id: guide-001
+          target: 1
+          hit: 1
+          p: 0.38
+          pred: null
+        - id: guide-002
+          target: 1
+          hit: 1
+          p: 0.34
+          pred: null
+      cache_warm: null
+    anthropic:claude-haiku-5-5:think:
+      model: claude-haiku-5-5
+      provider: anthropic
+      family: Anthropic
+      mode: generative
+      prob_source: none
+      base_url: api.anthropic.com
+      in_per_m: 0.1
+      smoke: null
+      cache_warm: null
+      variant: think
+      template_rev: '2026-10-22'
+      thinking: adaptive
+      effort: medium
+      condition: ceiling
   protocol:
     decision_rule: 이진 0.5, 다지 argmax. 임계·온도 보정 없음
     logprob_call:
@@ -210,7 +274,7 @@ result_summary:
     brier: 0.13497749999999997
     n: 40
     prob_source: typed
-    model: typesafe/jev-1.13
+    model: typesafe/jev-1.14
     source_badge: author-run
   luna:
     acc: 0.675
@@ -234,3 +298,27 @@ result_summary:
     prob_source: none
     model: claude-haiku-5-5
     source_badge: author-run
+  jev14:
+    acc: 0.8
+    ci95:
+    - 0.6524239261814334
+    - 0.8950013502683313
+    auroc: 0.85625
+    brier: 0.15947999999999998
+    n: 40
+    prob_source: typed
+    model: typesafe/jev-1.14
+    source_badge: author-run
+  anthropic:claude-haiku-5-5:think:
+    acc: 0.85
+    ci95:
+    - 0.7092737396097997
+    - 0.9293890829149257
+    auroc: 0.85
+    brier: 0.15625
+    n: 40
+    prob_source: none
+    model: claude-haiku-5-5
+    source_badge: author-run
+    condition: ceiling
+    variant: think
