@@ -46,7 +46,7 @@ keywords:
 owner: ernestolee13
 n: 30
 choices_note: null
-published_at: '2026-10-20'
+published_at: '2026-12-05'
 type: multiclass
 classes:
 - C0-결제
@@ -60,7 +60,7 @@ label_source_mix:
   judged: 0
   outcome: 0
 experiment:
-  date: '2026-10-20'
+  date: '2026-10-22'
   template: generic
   runner: benchlet
   arms:
@@ -316,6 +316,70 @@ experiment:
           p: null
           pred: 1
       cache_warm: null
+    jev14:
+      model: typesafe/jev-1.14
+      provider: openrouter
+      family: Jev
+      mode: typed
+      prob_source: typed
+      base_url: openrouter.ai
+      in_per_m: 0.042
+      smoke:
+        arm: jev14
+        mode: typed
+        usable: true
+        reasons: []
+        has_logprobs: null
+        reasoning_tokens_zero: null
+        provider_match: null
+        mass_min: null
+        spread: null
+        distinct_p: null
+        n_calls: 5
+        smoke_acc: 1.0
+        cost: 0.000109956
+        per_item:
+        - id: support-ticket-triage-000
+          target: 0
+          hit: 1
+          p: null
+          pred: 0
+        - id: support-ticket-triage-001
+          target: 4
+          hit: 1
+          p: null
+          pred: 4
+        - id: support-ticket-triage-002
+          target: 4
+          hit: 1
+          p: null
+          pred: 4
+        - id: support-ticket-triage-003
+          target: 0
+          hit: 1
+          p: null
+          pred: 0
+        - id: support-ticket-triage-004
+          target: 1
+          hit: 1
+          p: null
+          pred: 1
+      cache_warm: null
+    anthropic:claude-haiku-5-5:think:
+      model: claude-haiku-5-5
+      provider: anthropic
+      family: Anthropic
+      mode: generative
+      prob_source: none
+      base_url: api.anthropic.com
+      in_per_m: 0.1
+      smoke: null
+      cache_warm: null
+      variant: think
+      template_rev: '2026-10-22'
+      thinking: adaptive
+      effort: medium
+      condition: ceiling
   protocol:
     decision_rule: 이진 0.5, 다지 argmax. 임계·온도 보정 없음
     logprob_call:
@@ -401,3 +465,27 @@ result_summary:
     prob_source: typed
     model: openai/gpt-6-luna-decisions
     source_badge: author-run
+  jev14:
+    acc: 0.9666666666666667
+    ci95:
+    - 0.8332924860304112
+    - 0.9940915620051425
+    auroc: null
+    brier: null
+    n: 30
+    prob_source: typed
+    model: typesafe/jev-1.14
+    source_badge: author-run
+  anthropic:claude-haiku-5-5:think:
+    acc: 0.9666666666666667
+    ci95:
+    - 0.8332924860304112
+    - 0.9940915620051425
+    auroc: null
+    brier: null
+    n: 30
+    prob_source: none
+    model: claude-haiku-5-5
+    source_badge: author-run
+    condition: ceiling
+    variant: think
